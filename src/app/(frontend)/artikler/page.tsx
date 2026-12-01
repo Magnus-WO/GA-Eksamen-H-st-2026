@@ -5,6 +5,7 @@ import PageHeader from "@/app/Components/PageHeader";
 import Pagination from "@/app/Components/Pagination";
 import PageC2ABlock from "@/app/Components/PageC2ABlock";
 import ArticleCard from "@/app/Components/ArticleCard";
+import { log } from "console";
 
 export default async function ArtiklerPage() {
   const payload = await getPayload({ config });
@@ -14,7 +15,7 @@ export default async function ArtiklerPage() {
     limit: 10,
     page: 1,
   });
-
+  log(articlesData);
   const collection = articlesData.docs;
 
   if (!page || !page.pageBlocks) {
