@@ -1,0 +1,14 @@
+.DetailsPage {
+  padding: var(--space-2xl);
+  .detailsPageHeader {
+    display: flex;
+    justify-content: space-around;
+    .title-container {
+      flex-grow: 1;
+      p {
+        margin-block-start: var(--space-xl);
+        font-style: italic;
+      }
+    }
+  }
+}
