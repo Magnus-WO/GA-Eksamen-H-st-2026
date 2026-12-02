@@ -52,6 +52,7 @@ export default async function AnmeldelserPage() {
         </>
       </section>
       <Pagination
+        sideType="anmeldelser"
         pageNumber={reviewsData.page}
         hasNextPage={reviewsData.hasNextPage}
         hasPrevPage={reviewsData.hasPrevPage}

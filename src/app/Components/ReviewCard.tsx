@@ -21,7 +21,11 @@ export default function ReviewCard({ review }: ReviewCardProps) {
         <h3>{review.title}</h3>
         <p className="score">Terningkast: {review.quickFacts.score}</p>
         <p className="quote">{review.quote}</p>
-        <Link href={`#`} title={`Les ${review.title}`} className="TertiaryBtn">
+        <Link
+          href={`/anmeldelser/${review.id}`}
+          title={`Les ${review.title}`}
+          className="TertiaryBtn"
+        >
           Les hele anmeldelsen
         </Link>
       </div>

@@ -24,7 +24,7 @@ export default function ArticleCard({ article }: ArticleCardProps) {
         <h3>{article.title}</h3>
         {article.subtitle && <p className="quote">{article.subtitle}</p>}
         <Link
-          href={`#`}
+          href={`/artikler/${article.id}`}
           title={`Les om ${article.title}`}
           className="TertiaryBtn"
         >

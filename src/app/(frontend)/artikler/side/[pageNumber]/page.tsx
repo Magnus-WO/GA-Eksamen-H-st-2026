@@ -45,6 +45,7 @@ export default async function ArtiklerPage({ params }: ArtiklerPageProps) {
         ))}
       </section>
       <Pagination
+        sideType="artikler"
         hasNextPage={articlesData.hasNextPage}
         hasPrevPage={articlesData.hasPrevPage}
         nextPage={articlesData.nextPage}

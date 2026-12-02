@@ -7,6 +7,7 @@ export type PaginationProps = {
   nextPage: number | null | undefined;
   prevPage: number | null | undefined;
   totalPages: number;
+  sideType: "artikler" | "anmeldelser";
 };
 
 export default function Pagination({
@@ -16,12 +17,13 @@ export default function Pagination({
   nextPage,
   prevPage,
   totalPages,
+  sideType,
 }: PaginationProps) {
   return (
     <nav className="Pagination">
       <div>
         {hasPrevPage && (
-          <Link href={`/anmeldelser/side/${prevPage}`}>Forrige</Link>
+          <Link href={`/${sideType}/side/${prevPage}`}>Forrige</Link>
         )}
       </div>
       {pageNumber && (
@@ -33,7 +35,7 @@ export default function Pagination({
       )}
       <div>
         {hasNextPage && (
-          <Link href={`/anmeldelser/side/${nextPage}`}>Neste</Link>
+          <Link href={`/${sideType}/side/${nextPage}`}>Neste</Link>
         )}
       </div>
     </nav>
