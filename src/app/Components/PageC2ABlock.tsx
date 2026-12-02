@@ -7,6 +7,7 @@ export type PageC2ABlockProps = {
   text: string;
   link: Artikler | Anmeldelser | number;
   image: Media | number;
+  typeOfPage: "artikler" | "anmeldelser";
 };
 
 export default function PageC2ABlock({
@@ -14,6 +15,7 @@ export default function PageC2ABlock({
   text,
   link,
   image,
+  typeOfPage,
 }: PageC2ABlockProps) {
   return (
     <article className="PageC2ABlock">
@@ -23,7 +25,7 @@ export default function PageC2ABlock({
         {typeof link === "object" && typeof link !== "number" && (
           <Link
             className="Button"
-            href={`${link.id}`}
+            href={`/${typeOfPage}/${link.id}`}
             title={`Gå til ${link.title}`}
           >
             {link.title}

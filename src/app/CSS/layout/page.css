@@ -1,9 +1,15 @@
 .page {
-  padding: var(--space-2xl) 0;
+  padding: var(--space-2xl);
 }
 
 @media screen and (max-width: 600px) {
   .page {
     padding: var(--space-2xl) var(--space-s);
+  }
+}
+
+@media screen and (max-width: 300px) {
+  .page {
+    padding: var(--space-2xs);
   }
 }
