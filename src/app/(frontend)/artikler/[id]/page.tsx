@@ -1,6 +1,6 @@
 import { getPayload } from "payload";
 import config from "@payload-config";
-import { log } from "console";
+
 import Image from "next/image";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 
@@ -15,7 +15,7 @@ export default async function ArtikkelPage({ params }: ArtikkelPageProps) {
     try {
       const payload = await getPayload({ config });
 
-      let article = await payload.findByID({
+      const article = await payload.findByID({
         collection: "artikler",
         id: id,
       });
@@ -25,7 +25,6 @@ export default async function ArtikkelPage({ params }: ArtikkelPageProps) {
       return undefined;
     }
   }
-  log(await getArticle());
 
   const article = await getArticle();
   function formatDate(iso: string) {

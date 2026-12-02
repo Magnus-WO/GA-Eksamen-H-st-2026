@@ -34,6 +34,7 @@ export default async function AnmeldelserPage() {
           case "new-review-block": {
             return (
               <PageC2ABlock
+                typeOfPage="anmeldelser"
                 title={block.title}
                 text={block.text}
                 link={block.review}

@@ -33,6 +33,7 @@ export default async function ArtiklerPage() {
           case "article-c2a-block": {
             return (
               <PageC2ABlock
+                typeOfPage="artikler"
                 title={block.title}
                 text={page.subtitle}
                 link={block.articleLink}
