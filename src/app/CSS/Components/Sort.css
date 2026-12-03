@@ -1,0 +1,19 @@
+.Sort {
+  background-color: var(--section-bg-color-orange);
+  color: var(--text-color-body);
+  font-size: var(--step--1);
+  display: block;
+
+  border: none;
+  border-radius: var(--border-radius-s);
+  box-shadow: var(--box-shadow);
+
+  padding: var(--space-2xs) var(--space-s);
+  margin-block-start: var(--space-xl);
+  margin-inline-start: auto;
+}
+
+.Sort:hover {
+  cursor: pointer;
+  background-color: var(--card-bg-color-orange);
+}

@@ -44,6 +44,9 @@ h2 {
 }
 h3 {
   font-family: var(--heading-font-family);
+  font-size: var(--step-3);
+
+  text-align: center;
 }
 p {
   font-family: var(--body-font-family);

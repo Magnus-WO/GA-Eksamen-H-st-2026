@@ -1,18 +1,27 @@
 import { getPayload } from "payload";
 import config from "@payload-config";
-import { log } from "console";
 
 import PageC2ABlock from "@/app/Components/PageC2ABlock";
 import ReviewCard from "@/app/Components/ReviewCard";
 import PageHeader from "@/app/Components/PageHeader";
 import Pagination from "@/app/Components/Pagination";
+import Sort from "@/app/Components/Sort";
 
-export default async function AnmeldelserPage() {
+export type AnmeldelserPageProps = {
+  searchParams: Promise<{ sort: string }>;
+};
+
+export default async function AnmeldelserPage({
+  searchParams,
+}: AnmeldelserPageProps) {
+  const { sort } = await searchParams;
+
   const payload = await getPayload({ config });
   const reviewsData = await payload.find({
     collection: "anmeldelser",
     limit: 10,
     page: 1,
+    sort: `${sort}`,
   });
 
   const collection = reviewsData.docs;
@@ -23,7 +32,6 @@ export default async function AnmeldelserPage() {
     throw new Error("Kunne ikke hente siden. Prøv igjen senere");
   }
   const blocks = page.pageBlocks;
-  log(reviewsData);
 
   return (
     <main className="page container">
@@ -45,12 +53,14 @@ export default async function AnmeldelserPage() {
           }
         }
       })}
-      <section className="grid">
-        <>
+      <section>
+        <h3>Alle anmeldelser</h3>
+        <Sort />
+        <div className="grid">
           {collection.map((review) => {
             return <ReviewCard review={review} key={review.id} />;
           })}
-        </>
+        </div>
       </section>
       <Pagination
         sideType="anmeldelser"
