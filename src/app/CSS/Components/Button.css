@@ -36,7 +36,6 @@
   box-shadow: var(--box-shadow-active);
 }
 
-/* Tertiary: text only */
 .TertiaryBtn {
   color: var(--navbar-text-color);
   background-color: transparent;
@@ -54,4 +53,10 @@
   transform: none;
   box-shadow: none;
   opacity: 0.7;
+}
+
+@media screen and (max-width: 400px) {
+  .Button {
+    padding: var(--space-2xs) var(--space-xs);
+  }
 }

@@ -38,7 +38,7 @@ export default function PageC2ABlock({
           alt={image.alt}
           width={300}
           height={300}
-          className="reviewBlock-image"
+          className="pageC2ABlock-image"
         />
       )}
     </article>

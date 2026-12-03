@@ -5,17 +5,26 @@ import PageHeader from "@/app/Components/PageHeader";
 import Pagination from "@/app/Components/Pagination";
 import PageC2ABlock from "@/app/Components/PageC2ABlock";
 import ArticleCard from "@/app/Components/ArticleCard";
-import { log } from "console";
+import Sort from "../../Components/Sort";
 
-export default async function ArtiklerPage() {
+export type ArtiklerPageProps = {
+  searchParams: Promise<{ sort?: string }>;
+};
+
+export default async function ArtiklerPage({
+  searchParams,
+}: ArtiklerPageProps) {
+  const { sort } = await searchParams;
+
   const payload = await getPayload({ config });
   const page = await payload.findGlobal({ slug: "artikler-side" });
   const articlesData = await payload.find({
     collection: "artikler",
     limit: 10,
     page: 1,
+    sort: `${sort}`,
   });
-  log(articlesData);
+
   const collection = articlesData.docs;
 
   if (!page || !page.pageBlocks) {
@@ -44,10 +53,14 @@ export default async function ArtiklerPage() {
           }
         }
       })}
-      <section className="grid">
-        {collection.map((article) => (
-          <ArticleCard article={article} key={article.id} />
-        ))}
+      <section>
+        <h3>Alle artikler</h3>
+        <Sort />
+        <div className="grid">
+          {collection.map((article) => (
+            <ArticleCard article={article} key={article.id} />
+          ))}
+        </div>
       </section>
       <Pagination
         sideType="artikler"

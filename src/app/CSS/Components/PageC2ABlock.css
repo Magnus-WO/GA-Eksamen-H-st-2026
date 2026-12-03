@@ -6,6 +6,7 @@
   background-color: var(--card-bg-color-green);
   padding: var(--space-l) var(--space-m);
   border-radius: var(--border-radius-s);
+  margin-block-end: var(--space-2xl);
 
   div {
     display: flex;
@@ -16,32 +17,28 @@
       color: var(--text-color-heading-bright);
     }
   }
-  .reviewBlock-image {
+  .pageC2ABlock-image {
     height: auto;
     width: 20%;
   }
 }
 @media screen and (max-width: 720px) {
-  .NewReviewBlock {
+  .PageC2ABlock {
     flex-direction: column;
 
     div {
       gap: var(--space-l);
+      width: 100%;
+      align-items: center;
+      h2 {
+        overflow-wrap: anywhere;
+        line-height: 1.5;
+      }
     }
-    .reviewBlock-image {
+    .pageC2ABlock-image {
       height: 300px;
       width: auto;
       align-self: center;
-    }
-  }
-}
-
-@media screen and (max-width: 480px) {
-  .NewReviewBlock {
-    div {
-      h2 {
-        word-wrap: break-word;
-      }
     }
   }
 }

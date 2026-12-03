@@ -1,8 +1,10 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: var(--space-m);
-  padding: var(--space-m) 0;
+
+  column-gap: var(--space-m);
+  row-gap: var(--space-2xl);
+
   margin-top: var(--space-2xl);
   > * {
     justify-self: center;

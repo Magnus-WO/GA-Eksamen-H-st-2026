@@ -3,12 +3,12 @@ import config from "@payload-config";
 
 import PageHeader from "@/app/Components/PageHeader";
 import Pagination from "@/app/Components/Pagination";
-import PageC2ABlock from "@/app/Components/PageC2ABlock";
 import ArticleCard from "@/app/Components/ArticleCard";
 import TooManyPagesError from "@/app/Components/TooManyPagesError";
 
 export type ArtiklerPageProps = {
   params: Promise<{ pageNumber: string }>;
+  searchParams: Promise<{ sort?: string }>;
 };
 
 export default async function ArtiklerPage({ params }: ArtiklerPageProps) {
@@ -21,6 +21,7 @@ export default async function ArtiklerPage({ params }: ArtiklerPageProps) {
     collection: "artikler",
     pagination: true,
     limit: 10,
+
     page: Number(pageNumber),
   });
 
@@ -29,8 +30,6 @@ export default async function ArtiklerPage({ params }: ArtiklerPageProps) {
   if (!page || !page.pageBlocks) {
     throw new Error("Kunne ikke hente siden nå. Beklager det :(");
   }
-
-  const blocks = page.pageBlocks;
 
   return (
     <main className="page container">
