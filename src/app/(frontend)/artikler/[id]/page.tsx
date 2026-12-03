@@ -3,6 +3,7 @@ import config from "@payload-config";
 
 import Image from "next/image";
 import { RichText } from "@payloadcms/richtext-lexical/react";
+import formatDate from "@/app/ts/formatDate";
 
 export type ArtikkelPageProps = {
   params: Promise<{ id: string }>;
@@ -27,14 +28,6 @@ export default async function ArtikkelPage({ params }: ArtikkelPageProps) {
   }
 
   const article = await getArticle();
-  function formatDate(iso: string) {
-    return new Date(iso).toLocaleDateString("nb-NO", {
-      day: "2-digit",
-      month: "2-digit",
-      year: "numeric",
-      timeZone: "Europe/Oslo",
-    });
-  }
 
   return (
     <main className="page container DetailsPage">
@@ -66,11 +59,17 @@ export default async function ArtikkelPage({ params }: ArtikkelPageProps) {
           <section className="authorInfo">
             {typeof article.createdBy !== "number" && (
               <>
-                <p>Skrevet av: {article.createdBy.username}</p>
+                <p>
+                  Skrevet av: <span>{article.createdBy.username}</span>
+                </p>
               </>
             )}
-            <p>Sist oppdatert: {formatDate(article.updatedAt)}</p>
-            <p>Publisert: {formatDate(article.createdAt)}</p>
+            <p>
+              Sist oppdatert: <span>{formatDate(article.updatedAt)}</span>
+            </p>
+            <p>
+              Publisert: <span>{formatDate(article.createdAt)}</span>
+            </p>
           </section>
         </>
       )}

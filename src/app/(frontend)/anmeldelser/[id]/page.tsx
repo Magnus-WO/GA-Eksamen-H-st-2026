@@ -3,6 +3,7 @@ import config from "@payload-config";
 
 import Image from "next/image";
 import { RichText } from "@payloadcms/richtext-lexical/react";
+import formatDate from "@/app/ts/formatDate";
 
 export type AnmeldelsePageProps = {
   params: Promise<{ id: string }>;
@@ -26,15 +27,6 @@ export default async function AnmeldelsePage({ params }: AnmeldelsePageProps) {
   const review = await getReview();
   const directors = review?.quickFacts.director;
   const writers = review?.quickFacts.writer;
-
-  function formatDate(iso: string) {
-    return new Date(iso).toLocaleDateString("nb-NO", {
-      day: "2-digit",
-      month: "2-digit",
-      year: "numeric",
-      timeZone: "Europe/Oslo",
-    });
-  }
 
   return (
     <main className="page container DetailsPage">

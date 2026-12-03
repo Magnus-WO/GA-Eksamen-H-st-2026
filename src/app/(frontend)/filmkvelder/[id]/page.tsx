@@ -1,8 +1,9 @@
 import { getPayload } from "payload";
 import config from "@payload-config";
 import Image from "next/image";
-import { log } from "console";
+import Form from "@/app/Components/Form";
 import { RichText } from "@payloadcms/richtext-lexical/react";
+import formatDate from "@/app/ts/formatDate";
 
 export type FilmkveldPageProps = {
   params: Promise<{ id: string }>;
@@ -43,33 +44,14 @@ export default async function FilmkveldPage({ params }: FilmkveldPageProps) {
                     Klokkeslett: <span>{movieNight.eventTime}</span>
                   </li>
                   <li>
-                    Dato: <span>{movieNight.eventDate}</span>
+                    Dato: <span>{formatDate(movieNight.eventDate)}</span>
                   </li>
                   <li>
                     Adresse: <span>{movieNight.eventAddress}</span>
                   </li>
                 </ul>
               </article>
-              {/* Skal være komponent! */}
-              <form action="">
-                <fieldset>
-                  <legend>Påmelding:</legend>
-                  <label>
-                    {" "}
-                    Fullt navn:
-                    <input type="text" required />
-                  </label>
-                  <label>
-                    Alder:
-                    <input type="number" required min={0} />
-                  </label>
-                  <label>
-                    Epost:
-                    <input type="email" required />
-                  </label>
-                </fieldset>
-              </form>
-              {/* Skal være komponent! */}
+              <Form />
             </div>
             {typeof movieNight.eventImage === "object" &&
             movieNight.eventImage?.url ? (

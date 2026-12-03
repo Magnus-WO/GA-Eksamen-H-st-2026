@@ -1,0 +1,45 @@
+.Form {
+  margin-block-start: var(--space-m);
+  display: flex;
+  flex-direction: column;
+  width: fit-content;
+  background-color: var(--navbar-bg-color);
+  box-shadow: var(--box-shadow);
+  border-radius: var(--border-radius-s);
+
+  padding: var(--space-m) var(--space-xl);
+  font-size: var(--step-0);
+
+  legend {
+    font-size: var(--step-1);
+  }
+  > * + * {
+    margin-block-start: var(--space-s);
+  }
+  label {
+    display: flex;
+    flex-direction: column;
+    input {
+      background-color: var(--text-color-card);
+      border-radius: var(--border-radius-s);
+      padding: 2px 4px;
+      font-size: var(--step-0);
+    }
+    input:focus-visible {
+      outline: 2px solid var(--text-color-heading-dark);
+      outline-offset: 3px;
+      border: none;
+    }
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+  }
+  button {
+    width: 100%;
+  }
+}

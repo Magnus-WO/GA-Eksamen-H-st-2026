@@ -5,6 +5,8 @@
   width: fit-content;
   box-shadow: var(--box-shadow);
   border-radius: var(--border-radius-s);
+  border: none;
+  font-size: var(--step-0);
 }
 .Button:hover {
   transform: translateY(-2px);
