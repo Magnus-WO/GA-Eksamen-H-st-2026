@@ -29,6 +29,9 @@ export default function SignUpForm({ eventId }: SignUpFormProps) {
         setTimeout(() => {
           setSuccessMessage("");
         }, 5000);
+        setEmail("");
+        setName("");
+        setAge("");
       } else {
         setErrorMessage(result.error);
         setTimeout(() => {
@@ -36,7 +39,10 @@ export default function SignUpForm({ eventId }: SignUpFormProps) {
         }, 5000);
       }
     } catch (error) {
-      console.log(error);
+      setErrorMessage("Kunne ikke registrere, prøv igjen senere.");
+      setTimeout(() => {
+        setErrorMessage("");
+      }, 5000);
     }
   }
 

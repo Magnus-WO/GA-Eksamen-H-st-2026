@@ -69,6 +69,7 @@ export const Events: CollectionConfig = {
           type: "email",
           label: "Epost",
           required: true,
+          unique: true,
         },
       ],
     },

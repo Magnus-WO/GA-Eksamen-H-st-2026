@@ -1,5 +1,5 @@
 "use server";
-import { getPayload } from "payload";
+import { getPayload, APIError } from "payload";
 import config from "@payload-config";
 
 export async function createNewParticipant(
@@ -15,7 +15,7 @@ export async function createNewParticipant(
       collection: "filmkvelder",
       id: eventId,
     });
-    const updatedEvent = await payload.update({
+    await payload.update({
       collection: "filmkvelder",
       id: eventId,
       data: {
@@ -25,10 +25,15 @@ export async function createNewParticipant(
         ],
       },
     });
+
     return {
       success: true,
     };
-  } catch (error) {
+  } catch (error: any) {
+    const emailError = error?.data?.errors.find((e: any) => e.path === "email");
+    if (emailError) {
+      return { success: false, error: "Du er allerede registrert" };
+    }
     return {
       success: false,
       error: "Kunne ikke legge deg til, prøv igjen senere",

@@ -49,10 +49,6 @@ export default async function FilmkveldPage({ params }: FilmkveldPageProps) {
                   <li>
                     Adresse: <span>{movieNight.eventAddress}</span>
                   </li>
-                  <li>
-                    Påmeldte:{" "}
-                    <span>{movieNight.participents?.length ?? 0}</span>
-                  </li>
                 </ul>
               </article>
               <SignUpForm eventId={movieNight.id} />
