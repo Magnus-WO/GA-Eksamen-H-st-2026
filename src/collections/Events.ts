@@ -52,26 +52,23 @@ export const Events: CollectionConfig = {
       type: "array",
       fields: [
         {
-          name: "participantInfo",
-          type: "group",
-          fields: [
-            {
-              name: "participantName",
-              label: "Fullt navn",
-              type: "text",
-            },
-            {
-              name: "participantEmail",
-              label: "epost",
-              type: "email",
-            },
-            {
-              name: "participantAge",
-              label: "Alder",
-              type: "number",
-              min: 0,
-            },
-          ],
+          name: "fullName",
+          type: "text",
+          label: "Fullt navn",
+          required: true,
+        },
+        {
+          name: "age",
+          type: "number",
+          min: 0,
+          label: "Alder",
+          required: true,
+        },
+        {
+          name: "email",
+          type: "email",
+          label: "Epost",
+          required: true,
         },
       ],
     },

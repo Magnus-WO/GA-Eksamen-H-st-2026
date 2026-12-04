@@ -1,0 +1,4 @@
+.ErrorMessage {
+  color: var(--text-color-heading-dark);
+  font-weight: var(--font-weight-bold);
+}
