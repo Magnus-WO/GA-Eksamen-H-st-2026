@@ -209,6 +209,7 @@ export interface Filmkvelder {
   eventTime: string;
   eventDate: string;
   eventAddress: string;
+  eventAge: number;
   participents?:
     | {
         fullName: string;
@@ -755,6 +756,7 @@ export interface FilmkvelderSelect<T extends boolean = true> {
   eventTime?: T;
   eventDate?: T;
   eventAddress?: T;
+  eventAge?: T;
   participents?:
     | T
     | {
