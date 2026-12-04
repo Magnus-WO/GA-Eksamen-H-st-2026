@@ -24,6 +24,7 @@ import { EventsBlock } from "./Blocks/EventsBlock";
 import { NewReviewBlock } from "./Blocks/NewReviewBlock";
 import { ArticleC2ABlock } from "./Blocks/ArticleC2ABlock";
 import { ArticlesGlobalPage } from "./Globals/ArticlesGlobalPage";
+import { Participants } from "./collections/Participants";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -41,6 +42,7 @@ const collections: CollectionConfig[] = [
   Directors,
   Writers,
   Events,
+  Participants,
 ];
 
 /**

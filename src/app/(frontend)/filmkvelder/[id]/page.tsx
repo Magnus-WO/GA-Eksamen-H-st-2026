@@ -1,7 +1,7 @@
 import { getPayload } from "payload";
 import config from "@payload-config";
 import Image from "next/image";
-import Form from "@/app/Components/Form";
+import SignUpForm from "@/app/Components/Form";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import formatDate from "@/app/ts/formatDate";
 
@@ -49,9 +49,13 @@ export default async function FilmkveldPage({ params }: FilmkveldPageProps) {
                   <li>
                     Adresse: <span>{movieNight.eventAddress}</span>
                   </li>
+                  <li>
+                    Påmeldte:{" "}
+                    <span>{movieNight.participents?.length ?? 0}</span>
+                  </li>
                 </ul>
               </article>
-              <Form />
+              <SignUpForm eventId={movieNight.id} />
             </div>
             {typeof movieNight.eventImage === "object" &&
             movieNight.eventImage?.url ? (

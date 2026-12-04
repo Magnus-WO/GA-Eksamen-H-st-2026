@@ -2,7 +2,8 @@
   margin-block-start: var(--space-m);
   display: flex;
   flex-direction: column;
-  width: fit-content;
+
+  max-width: 400px;
   background-color: var(--navbar-bg-color);
   box-shadow: var(--box-shadow);
   border-radius: var(--border-radius-s);

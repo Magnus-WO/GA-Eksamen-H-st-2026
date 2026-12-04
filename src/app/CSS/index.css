@@ -32,6 +32,7 @@
 @import "../CSS/Components/EventCard.css" layer(components);
 @import "../CSS/Components/Sort.css" layer(components);
 @import "../CSS/Components/Form.css" layer(components);
+@import "../CSS/Components/ErrorMessage.css" layer(components);
 
 @import "../CSS/Components/TooManyPagesError.css" layer(components);
 
