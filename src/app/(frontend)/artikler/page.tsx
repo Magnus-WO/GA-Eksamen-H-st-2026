@@ -48,6 +48,7 @@ export default async function ArtiklerPage({
                 link={block.articleLink}
                 image={block.image}
                 key={block.id}
+                variation={block.variation}
               />
             );
           }

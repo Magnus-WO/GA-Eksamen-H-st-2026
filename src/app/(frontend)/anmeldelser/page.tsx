@@ -48,6 +48,7 @@ export default async function AnmeldelserPage({
                 link={block.review}
                 image={block.image}
                 key={block.id}
+                variation={block.variation}
               />
             );
           }

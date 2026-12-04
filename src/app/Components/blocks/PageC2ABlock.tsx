@@ -8,6 +8,7 @@ export type PageC2ABlockProps = {
   link: Artikler | Anmeldelser | number;
   image: Media | number;
   typeOfPage: "artikler" | "anmeldelser";
+  variation?: ("--green" | "--grey" | "--orange" | "--black") | null;
 };
 
 export default function PageC2ABlock({
@@ -16,9 +17,10 @@ export default function PageC2ABlock({
   link,
   image,
   typeOfPage,
+  variation,
 }: PageC2ABlockProps) {
   return (
-    <article className="PageC2ABlock">
+    <article className={`PageC2ABlock block block${variation}`}>
       <div>
         <h2>{title}</h2>
         <p>{text}</p>

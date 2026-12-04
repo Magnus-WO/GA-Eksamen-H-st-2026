@@ -3,7 +3,6 @@
   gap: var(--space-l);
   justify-content: space-around;
 
-  background-color: var(--card-bg-color-green);
   padding: var(--space-l) var(--space-m);
   border-radius: var(--border-radius-s);
   margin-block-end: var(--space-2xl);
