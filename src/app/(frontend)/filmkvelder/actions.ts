@@ -40,3 +40,16 @@ export async function createNewParticipant(
     };
   }
 }
+
+export async function checkAge(participentAge: number, eventId: number) {
+  const payload = await getPayload({ config });
+  const chosenEvent = await payload.findByID({
+    collection: "filmkvelder",
+    id: eventId,
+  });
+  if (participentAge >= chosenEvent.eventAge) {
+    return true;
+  } else {
+    return false;
+  }
+}

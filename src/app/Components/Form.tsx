@@ -1,7 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { createNewParticipant } from "../(frontend)/filmkvelder/actions";
+import {
+  createNewParticipant,
+  checkAge,
+} from "../(frontend)/filmkvelder/actions";
 
 export type SignUpFormProps = {
   eventId: number;
@@ -16,24 +19,34 @@ export default function SignUpForm({ eventId }: SignUpFormProps) {
 
   async function handleRegister(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
-    try {
-      const result = await createNewParticipant(
-        name,
-        email,
-        Number(age),
-        eventId,
-      );
 
-      if (result.success) {
-        setSuccessMessage("Du er påmeldt!");
-        setTimeout(() => {
-          setSuccessMessage("");
-        }, 5000);
-        setEmail("");
-        setName("");
-        setAge("");
+    try {
+      if (await checkAge(Number(age), eventId)) {
+        const result = await createNewParticipant(
+          name,
+          email,
+          Number(age),
+          eventId,
+        );
+
+        if (result.success) {
+          setSuccessMessage("Du er påmeldt!");
+          setTimeout(() => {
+            setSuccessMessage("");
+          }, 5000);
+          setEmail("");
+          setName("");
+          setAge("");
+        } else {
+          setErrorMessage(result.error);
+          setTimeout(() => {
+            setErrorMessage("");
+          }, 5000);
+        }
       } else {
-        setErrorMessage(result.error);
+        setErrorMessage(
+          "Du er dessverre ikke gammel nok til å se denne filmen.",
+        );
         setTimeout(() => {
           setErrorMessage("");
         }, 5000);

@@ -47,6 +47,12 @@ export const Events: CollectionConfig = {
       required: true,
     },
     {
+      name: "eventAge",
+      label: "Aldersgrense",
+      type: "number",
+      required: true,
+    },
+    {
       name: "participents",
       label: "Påmeldte",
       type: "array",
