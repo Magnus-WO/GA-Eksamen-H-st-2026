@@ -19,7 +19,7 @@ export default async function PaginatedAnmeldelserPage({
   const reviewsData = await payload.find({
     collection: "anmeldelser",
     pagination: true,
-    limit: 10,
+    limit: 9,
     page: Number(pageNumber),
   });
 
@@ -38,11 +38,9 @@ export default async function PaginatedAnmeldelserPage({
         <TooManyPagesError collectionName="anmeldelser" />
       )}
       <section className="grid">
-        <>
-          {collection.map((review) => {
-            return <ReviewCard review={review} key={review.id} />;
-          })}
-        </>
+        {collection.map((review) => {
+          return <ReviewCard review={review} key={review.id} />;
+        })}
       </section>
       <Pagination
         sideType="anmeldelser"

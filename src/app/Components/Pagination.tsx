@@ -7,7 +7,7 @@ export type PaginationProps = {
   nextPage: number | null | undefined;
   prevPage: number | null | undefined;
   totalPages: number;
-  sideType: "artikler" | "anmeldelser";
+  sideType: "artikler" | "anmeldelser" | "filmkvelder";
 };
 
 export default function Pagination({

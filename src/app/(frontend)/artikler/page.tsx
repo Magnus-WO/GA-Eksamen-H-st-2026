@@ -20,7 +20,7 @@ export default async function ArtiklerPage({
   const page = await payload.findGlobal({ slug: "artikler-side" });
   const articlesData = await payload.find({
     collection: "artikler",
-    limit: 10,
+    limit: 9,
     page: 1,
     sort: `${sort}`,
   });
