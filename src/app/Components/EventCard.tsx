@@ -46,7 +46,7 @@ export default function EventCard({ event }: EventCardProps) {
         </ul>
       </div>
       <Link
-        href={`#`}
+        href={`filmkvelder/${event.id}`}
         title={`Gå til ${event.eventName}`}
         className="TertiaryBtn"
       >
