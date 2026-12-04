@@ -2,18 +2,22 @@ import { FilmkvelderBlokk } from "@/payload-types";
 import Link from "next/link";
 
 import { RichText } from "@payloadcms/richtext-lexical/react";
-import EventCard from "./EventCard";
+import EventCard from "../EventCard";
 export type EventsBlockProps = {
   eventsBlock: FilmkvelderBlokk;
+  variation?: ("--green" | "--grey" | "--orange" | "--black") | null;
 };
 
-export default function EventsBlock({ eventsBlock }: EventsBlockProps) {
+export default function EventsBlock({
+  eventsBlock,
+  variation,
+}: EventsBlockProps) {
   const events = eventsBlock.events.filter((event) => {
     return typeof event === "object" && event !== null;
   });
 
   return (
-    <div className="eventsBlock-bg">
+    <div className={`block block${variation}`}>
       <section className="eventsBlock container">
         <div className="info">
           <h2>

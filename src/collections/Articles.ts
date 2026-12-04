@@ -43,20 +43,22 @@ export const Articles: CollectionConfig = {
     {
       name: "variation",
       type: "select",
-      defaultValue: "--green",
-      required: false,
       options: [
-        {
-          label: "Grå",
-          value: "--grey",
-        },
         {
           label: "Grønn",
           value: "--green",
         },
         {
-          label: "Oransj",
+          label: "Grå",
+          value: "--grey",
+        },
+        {
+          label: "Oransje",
           value: "--orange",
+        },
+        {
+          label: "Svart",
+          value: "--black",
         },
       ],
     },

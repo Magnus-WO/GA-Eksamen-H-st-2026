@@ -1,7 +1,7 @@
 import { getPayload } from "payload";
 import config from "@payload-config";
 
-import PageC2ABlock from "@/app/Components/PageC2ABlock";
+import PageC2ABlock from "@/app/Components/blocks/PageC2ABlock";
 import ReviewCard from "@/app/Components/ReviewCard";
 import PageHeader from "@/app/Components/PageHeader";
 import Pagination from "@/app/Components/Pagination";

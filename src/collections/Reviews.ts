@@ -101,7 +101,6 @@ export const Reviews: CollectionConfig = {
       name: "variation",
       type: "select",
       defaultValue: "--green",
-      required: false,
       options: [
         {
           label: "Grå",
@@ -112,8 +111,12 @@ export const Reviews: CollectionConfig = {
           value: "--green",
         },
         {
-          label: "Oransj",
+          label: "Oransje",
           value: "--orange",
+        },
+        {
+          label: "Svart",
+          value: "--black",
         },
       ],
     },

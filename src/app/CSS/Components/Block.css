@@ -1,0 +1,17 @@
+.block {
+  border-radius: var(--border-radius-s);
+  margin-block-start: var(--space-3xl);
+
+  &.block--green {
+    background-color: var(--card-bg-color-green);
+  }
+  &.block--grey {
+    background-color: var(--card-bg-color-grey);
+  }
+  &.block--orange {
+    background-color: var(--card-bg-color-orange);
+  }
+  &.block--black {
+    background-color: var(--site-background-color);
+  }
+}
