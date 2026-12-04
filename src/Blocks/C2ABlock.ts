@@ -35,6 +35,28 @@ export const C2ABlock: Block = {
       relationTo: "filmkvelder",
       required: true,
     },
+    {
+      name: "variation",
+      type: "select",
+      options: [
+        {
+          label: "Grønn",
+          value: "--green",
+        },
+        {
+          label: "Grå",
+          value: "--grey",
+        },
+        {
+          label: "Oransje",
+          value: "--orange",
+        },
+        {
+          label: "Svart",
+          value: "--black",
+        },
+      ],
+    },
     slugField({ useAsSlug: "title" }),
   ],
 };

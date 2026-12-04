@@ -23,6 +23,28 @@ export const EventsBlock: Block = {
       hasMany: true,
       required: true,
     },
+    {
+      name: "variation",
+      type: "select",
+      options: [
+        {
+          label: "Grønn",
+          value: "--green",
+        },
+        {
+          label: "Grå",
+          value: "--grey",
+        },
+        {
+          label: "Oransje",
+          value: "--orange",
+        },
+        {
+          label: "Svart",
+          value: "--black",
+        },
+      ],
+    },
     slugField({ useAsSlug: "heading" }),
   ],
 };

@@ -30,5 +30,27 @@ export const ArticleC2ABlock: Block = {
       hasMany: false,
       required: true,
     },
+    {
+      name: "variation",
+      type: "select",
+      options: [
+        {
+          label: "Grønn",
+          value: "--green",
+        },
+        {
+          label: "Grå",
+          value: "--grey",
+        },
+        {
+          label: "Oransje",
+          value: "--orange",
+        },
+        {
+          label: "Svart",
+          value: "--black",
+        },
+      ],
+    },
   ],
 };

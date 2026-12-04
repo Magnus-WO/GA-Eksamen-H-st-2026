@@ -21,19 +21,22 @@ export const ArticlesReelBlock: Block = {
     {
       name: "variation",
       type: "select",
-      defaultValue: "--blue",
       options: [
         {
-          label: "Rosa",
-          value: "--pink",
+          label: "Grønn",
+          value: "--green",
         },
         {
-          label: "Gul",
-          value: "--yellow",
+          label: "Grå",
+          value: "--grey",
         },
         {
-          label: "Blå",
-          value: "--blue",
+          label: "Oransje",
+          value: "--orange",
+        },
+        {
+          label: "Svart",
+          value: "--black",
         },
       ],
     },
