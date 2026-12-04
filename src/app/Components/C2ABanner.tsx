@@ -18,7 +18,7 @@ export default function C2ABanner({ title, text, event, image }: C2AProps) {
           <p>{text}</p>
           {typeof event !== "number" ? (
             <Link
-              href={`${event.id}`}
+              href={`/filmkvelder/${event.id}`}
               className="Button"
               title={`Gå til ${event.eventName}`}
             >
