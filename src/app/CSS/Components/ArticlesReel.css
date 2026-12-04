@@ -1,8 +1,4 @@
-.articlesReel-bg {
-  background-color: var(--site-background-color);
-}
 .ArticlesReel-container {
-  /* margin-block-start: var(--space-2xl); */
   padding: var(--space-2xl) var(--space-m);
 
   h2 {

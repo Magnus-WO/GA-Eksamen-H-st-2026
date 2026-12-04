@@ -1,10 +1,10 @@
-import C2ABanner from "../Components/C2ABanner";
+import C2ABanner from "../Components/blocks/C2ABanner";
 import { getPayload } from "payload";
 
 import config from "@payload-config";
-import ReviewsReel from "../Components/ReviewsReel";
-import ArticlesReel from "../Components/ArticlesReelBlock";
-import EventsBlock from "../Components/EventsBockComponent";
+import ReviewsReel from "../Components/blocks/ReviewsReel";
+import ArticlesReel from "../Components/blocks/ArticlesReelBlock";
+import EventsBlock from "../Components/blocks/EventsBockComponent";
 
 export default async function HomePage() {
   const payload = await getPayload({ config });
@@ -31,6 +31,7 @@ export default async function HomePage() {
                 text={block.text}
                 event={block.eventLink}
                 image={block.image}
+                variation={block.variation}
               ></C2ABanner>
             );
           }
@@ -43,6 +44,7 @@ export default async function HomePage() {
                 reviews={reviews}
                 heading={block.heading}
                 key={block.id}
+                variation={block.variation}
               />
             );
           }
@@ -55,11 +57,18 @@ export default async function HomePage() {
                 heading={block.heading}
                 key={block.id}
                 articles={articles}
+                variation={block.variation}
               />
             );
           }
           case "filmkvelder-blokk": {
-            return <EventsBlock eventsBlock={block} key={block.id} />;
+            return (
+              <EventsBlock
+                eventsBlock={block}
+                key={block.id}
+                variation={block.variation}
+              />
+            );
           }
         }
       })}

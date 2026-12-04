@@ -1,6 +1,3 @@
-.eventsBlock-bg {
-  background-color: var(--section-bg-color-green);
-}
 .eventsBlock {
   display: flex;
   gap: var(--space-xl);

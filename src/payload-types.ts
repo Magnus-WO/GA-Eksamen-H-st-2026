@@ -13,65 +13,65 @@
  * via the `definition` "supportedTimezones".
  */
 export type SupportedTimezones =
-  | "Pacific/Midway"
-  | "Pacific/Niue"
-  | "Pacific/Honolulu"
-  | "Pacific/Rarotonga"
-  | "America/Anchorage"
-  | "Pacific/Gambier"
-  | "America/Los_Angeles"
-  | "America/Tijuana"
-  | "America/Denver"
-  | "America/Phoenix"
-  | "America/Chicago"
-  | "America/Guatemala"
-  | "America/New_York"
-  | "America/Bogota"
-  | "America/Caracas"
-  | "America/Santiago"
-  | "America/Buenos_Aires"
-  | "America/Sao_Paulo"
-  | "Atlantic/South_Georgia"
-  | "Atlantic/Azores"
-  | "Atlantic/Cape_Verde"
-  | "Europe/London"
-  | "Europe/Berlin"
-  | "Africa/Lagos"
-  | "Europe/Athens"
-  | "Africa/Cairo"
-  | "Europe/Moscow"
-  | "Asia/Riyadh"
-  | "Asia/Dubai"
-  | "Asia/Baku"
-  | "Asia/Karachi"
-  | "Asia/Tashkent"
-  | "Asia/Calcutta"
-  | "Asia/Dhaka"
-  | "Asia/Almaty"
-  | "Asia/Jakarta"
-  | "Asia/Bangkok"
-  | "Asia/Shanghai"
-  | "Asia/Singapore"
-  | "Asia/Tokyo"
-  | "Asia/Seoul"
-  | "Australia/Brisbane"
-  | "Australia/Sydney"
-  | "Pacific/Guam"
-  | "Pacific/Noumea"
-  | "Pacific/Auckland"
-  | "Pacific/Fiji";
+  | 'Pacific/Midway'
+  | 'Pacific/Niue'
+  | 'Pacific/Honolulu'
+  | 'Pacific/Rarotonga'
+  | 'America/Anchorage'
+  | 'Pacific/Gambier'
+  | 'America/Los_Angeles'
+  | 'America/Tijuana'
+  | 'America/Denver'
+  | 'America/Phoenix'
+  | 'America/Chicago'
+  | 'America/Guatemala'
+  | 'America/New_York'
+  | 'America/Bogota'
+  | 'America/Caracas'
+  | 'America/Santiago'
+  | 'America/Buenos_Aires'
+  | 'America/Sao_Paulo'
+  | 'Atlantic/South_Georgia'
+  | 'Atlantic/Azores'
+  | 'Atlantic/Cape_Verde'
+  | 'Europe/London'
+  | 'Europe/Berlin'
+  | 'Africa/Lagos'
+  | 'Europe/Athens'
+  | 'Africa/Cairo'
+  | 'Europe/Moscow'
+  | 'Asia/Riyadh'
+  | 'Asia/Dubai'
+  | 'Asia/Baku'
+  | 'Asia/Karachi'
+  | 'Asia/Tashkent'
+  | 'Asia/Calcutta'
+  | 'Asia/Dhaka'
+  | 'Asia/Almaty'
+  | 'Asia/Jakarta'
+  | 'Asia/Bangkok'
+  | 'Asia/Shanghai'
+  | 'Asia/Singapore'
+  | 'Asia/Tokyo'
+  | 'Asia/Seoul'
+  | 'Australia/Brisbane'
+  | 'Australia/Sydney'
+  | 'Pacific/Guam'
+  | 'Pacific/Noumea'
+  | 'Pacific/Auckland'
+  | 'Pacific/Fiji';
 
 export interface Config {
   auth: {
     users: UserAuthOperations;
   };
   blocks: {
-    "call-to-action-block": CallToActionBlock;
-    "anmeldelser-reel": ReviewsReelBlock;
-    "artikler-reel": ArtiklerReel;
-    "filmkvelder-blokk": FilmkvelderBlokk;
-    "new-review-block": NewReviewBlock;
-    "article-c2a-block": ArticleC2ABlock;
+    'call-to-action-block': CallToActionBlock;
+    'anmeldelser-reel': ReviewsReelBlock;
+    'artikler-reel': ArtiklerReel;
+    'filmkvelder-blokk': FilmkvelderBlokk;
+    'new-review-block': NewReviewBlock;
+    'article-c2a-block': ArticleC2ABlock;
   };
   collections: {
     users: User;
@@ -81,11 +81,11 @@ export interface Config {
     regissorer: Regissorer;
     skribenter: Skribenter;
     filmkvelder: Filmkvelder;
-    "filmkveld-gjester": FilmkveldGjester;
-    "payload-kv": PayloadKv;
-    "payload-locked-documents": PayloadLockedDocument;
-    "payload-preferences": PayloadPreference;
-    "payload-migrations": PayloadMigration;
+    'filmkveld-gjester': FilmkveldGjester;
+    'payload-kv': PayloadKv;
+    'payload-locked-documents': PayloadLockedDocument;
+    'payload-preferences': PayloadPreference;
+    'payload-migrations': PayloadMigration;
   };
   collectionsJoins: {};
   collectionsSelect: {
@@ -96,30 +96,25 @@ export interface Config {
     regissorer: RegissorerSelect<false> | RegissorerSelect<true>;
     skribenter: SkribenterSelect<false> | SkribenterSelect<true>;
     filmkvelder: FilmkvelderSelect<false> | FilmkvelderSelect<true>;
-    "filmkveld-gjester":
-      FilmkveldGjesterSelect<false> | FilmkveldGjesterSelect<true>;
-    "payload-kv": PayloadKvSelect<false> | PayloadKvSelect<true>;
-    "payload-locked-documents":
-      PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
-    "payload-preferences":
-      PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
-    "payload-migrations":
-      PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
+    'filmkveld-gjester': FilmkveldGjesterSelect<false> | FilmkveldGjesterSelect<true>;
+    'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
+    'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
+    'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
+    'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
   };
   db: {
     defaultIDType: number;
   };
   fallbackLocale: null;
   globals: {
-    "landing-page": LandingPage;
-    "anmeldelser-side": AnmeldelserSide;
-    "artikler-side": ArtiklerSide;
+    'landing-page': LandingPage;
+    'anmeldelser-side': AnmeldelserSide;
+    'artikler-side': ArtiklerSide;
   };
   globalsSelect: {
-    "landing-page": LandingPageSelect<false> | LandingPageSelect<true>;
-    "anmeldelser-side":
-      AnmeldelserSideSelect<false> | AnmeldelserSideSelect<true>;
-    "artikler-side": ArtiklerSideSelect<false> | ArtiklerSideSelect<true>;
+    'landing-page': LandingPageSelect<false> | LandingPageSelect<true>;
+    'anmeldelser-side': AnmeldelserSideSelect<false> | AnmeldelserSideSelect<true>;
+    'artikler-side': ArtiklerSideSelect<false> | ArtiklerSideSelect<true>;
   };
   locale: null;
   widgets: {
@@ -158,6 +153,7 @@ export interface CallToActionBlock {
   image: number | Media;
   text: string;
   eventLink: number | Filmkvelder;
+  variation?: ('--green' | '--grey' | '--orange' | '--black') | null;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
@@ -165,7 +161,7 @@ export interface CallToActionBlock {
   slug: string;
   id?: string | null;
   blockName?: string | null;
-  blockType: "call-to-action-block";
+  blockType: 'call-to-action-block';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -203,8 +199,8 @@ export interface Filmkvelder {
         version: number;
         [k: string]: unknown;
       }[];
-      direction: ("ltr" | "rtl") | null;
-      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
       indent: number;
       version: number;
     };
@@ -257,7 +253,7 @@ export interface User {
       }[]
     | null;
   password?: string | null;
-  collection: "users";
+  collection: 'users';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -266,7 +262,7 @@ export interface User {
 export interface ReviewsReelBlock {
   heading: string;
   reviews: (number | Anmeldelser)[];
-  variation?: ("--green" | "--grey" | "--orange" | "--black") | null;
+  variation?: ('--green' | '--grey' | '--orange' | '--black') | null;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
@@ -274,7 +270,7 @@ export interface ReviewsReelBlock {
   slug: string;
   id?: string | null;
   blockName?: string | null;
-  blockType: "anmeldelser-reel";
+  blockType: 'anmeldelser-reel';
 }
 /**
  * Her kan du legge til, endre og slette anmeldelser.
@@ -303,15 +299,15 @@ export interface Anmeldelser {
         version: number;
         [k: string]: unknown;
       }[];
-      direction: ("ltr" | "rtl") | null;
-      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
       indent: number;
       version: number;
     };
     [k: string]: unknown;
   };
   writtenBy: number | User;
-  variation?: ("--green" | "--grey" | "--orange" | "--black") | null;
+  variation?: ('--grey' | '--green' | '--orange' | '--black') | null;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
@@ -337,8 +333,8 @@ export interface Regissorer {
         version: number;
         [k: string]: unknown;
       }[];
-      direction: ("ltr" | "rtl") | null;
-      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
       indent: number;
       version: number;
     };
@@ -352,8 +348,8 @@ export interface Regissorer {
         version: number;
         [k: string]: unknown;
       }[];
-      direction: ("ltr" | "rtl") | null;
-      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
       indent: number;
       version: number;
     };
@@ -384,8 +380,8 @@ export interface Skribenter {
         version: number;
         [k: string]: unknown;
       }[];
-      direction: ("ltr" | "rtl") | null;
-      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
       indent: number;
       version: number;
     };
@@ -399,8 +395,8 @@ export interface Skribenter {
         version: number;
         [k: string]: unknown;
       }[];
-      direction: ("ltr" | "rtl") | null;
-      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
       indent: number;
       version: number;
     };
@@ -421,7 +417,7 @@ export interface Skribenter {
 export interface ArtiklerReel {
   heading: string;
   articles: (number | Artikler)[];
-  variation?: ("--green" | "--grey" | "--orange" | "--black") | null;
+  variation?: ('--green' | '--grey' | '--orange' | '--black') | null;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
@@ -429,7 +425,7 @@ export interface ArtiklerReel {
   slug: string;
   id?: string | null;
   blockName?: string | null;
-  blockType: "artikler-reel";
+  blockType: 'artikler-reel';
 }
 /**
  * Her kan du legge til, endre og slette artikler
@@ -450,15 +446,15 @@ export interface Artikler {
         version: number;
         [k: string]: unknown;
       }[];
-      direction: ("ltr" | "rtl") | null;
-      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
       indent: number;
       version: number;
     };
     [k: string]: unknown;
   };
   createdBy: number | User;
-  variation?: ("--grey" | "--green" | "--orange") | null;
+  variation?: ('--green' | '--grey' | '--orange' | '--black') | null;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
@@ -481,14 +477,15 @@ export interface FilmkvelderBlokk {
         version: number;
         [k: string]: unknown;
       }[];
-      direction: ("ltr" | "rtl") | null;
-      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
       indent: number;
       version: number;
     };
     [k: string]: unknown;
   };
   events: (number | Filmkvelder)[];
+  variation?: ('--green' | '--grey' | '--orange' | '--black') | null;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
@@ -496,7 +493,7 @@ export interface FilmkvelderBlokk {
   slug: string;
   id?: string | null;
   blockName?: string | null;
-  blockType: "filmkvelder-blokk";
+  blockType: 'filmkvelder-blokk';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -507,9 +504,10 @@ export interface NewReviewBlock {
   image: number | Media;
   text: string;
   review: number | Anmeldelser;
+  variation?: ('--green' | '--grey' | '--orange' | '--black') | null;
   id?: string | null;
   blockName?: string | null;
-  blockType: "new-review-block";
+  blockType: 'new-review-block';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -520,9 +518,10 @@ export interface ArticleC2ABlock {
   image: number | Media;
   text: string;
   articleLink: number | Artikler;
+  variation?: ('--green' | '--grey' | '--orange' | '--black') | null;
   id?: string | null;
   blockName?: string | null;
-  blockType: "article-c2a-block";
+  blockType: 'article-c2a-block';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -567,40 +566,40 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
-        relationTo: "users";
+        relationTo: 'users';
         value: number | User;
       } | null)
     | ({
-        relationTo: "media";
+        relationTo: 'media';
         value: number | Media;
       } | null)
     | ({
-        relationTo: "artikler";
+        relationTo: 'artikler';
         value: number | Artikler;
       } | null)
     | ({
-        relationTo: "anmeldelser";
+        relationTo: 'anmeldelser';
         value: number | Anmeldelser;
       } | null)
     | ({
-        relationTo: "regissorer";
+        relationTo: 'regissorer';
         value: number | Regissorer;
       } | null)
     | ({
-        relationTo: "skribenter";
+        relationTo: 'skribenter';
         value: number | Skribenter;
       } | null)
     | ({
-        relationTo: "filmkvelder";
+        relationTo: 'filmkvelder';
         value: number | Filmkvelder;
       } | null)
     | ({
-        relationTo: "filmkveld-gjester";
+        relationTo: 'filmkveld-gjester';
         value: number | FilmkveldGjester;
       } | null);
   globalSlug?: string | null;
   user: {
-    relationTo: "users";
+    relationTo: 'users';
     value: number | User;
   };
   updatedAt: string;
@@ -613,7 +612,7 @@ export interface PayloadLockedDocument {
 export interface PayloadPreference {
   id: number;
   user: {
-    relationTo: "users";
+    relationTo: 'users';
     value: number | User;
   };
   key?: string | null;
@@ -843,7 +842,7 @@ export interface LandingPage {
         | {
             heading: string;
             articles: (number | Artikler)[];
-            variation?: ("--green" | "--grey" | "--orange" | "--black") | null;
+            variation?: ('--green' | '--grey' | '--orange' | '--black') | null;
             /**
              * When enabled, the slug will auto-generate from the title field on save and autosave.
              */
@@ -851,7 +850,7 @@ export interface LandingPage {
             slug: string;
             id?: string | null;
             blockName?: string | null;
-            blockType: "artikler-reel";
+            blockType: 'artikler-reel';
           }
         | {
             heading: string;
@@ -863,21 +862,15 @@ export interface LandingPage {
                   version: number;
                   [k: string]: unknown;
                 }[];
-                direction: ("ltr" | "rtl") | null;
-                format:
-                  | "left"
-                  | "start"
-                  | "center"
-                  | "right"
-                  | "end"
-                  | "justify"
-                  | "";
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
                 indent: number;
                 version: number;
               };
               [k: string]: unknown;
             };
             events: (number | Filmkvelder)[];
+            variation?: ('--green' | '--grey' | '--orange' | '--black') | null;
             /**
              * When enabled, the slug will auto-generate from the title field on save and autosave.
              */
@@ -885,7 +878,7 @@ export interface LandingPage {
             slug: string;
             id?: string | null;
             blockName?: string | null;
-            blockType: "filmkvelder-blokk";
+            blockType: 'filmkvelder-blokk';
           }
       )[]
     | null;
@@ -923,9 +916,10 @@ export interface ArtiklerSide {
         image: number | Media;
         text: string;
         articleLink: number | Artikler;
+        variation?: ('--green' | '--grey' | '--orange' | '--black') | null;
         id?: string | null;
         blockName?: string | null;
-        blockType: "article-c2a-block";
+        blockType: 'article-c2a-block';
       }[]
     | null;
   /**
@@ -944,9 +938,9 @@ export interface LandingPageSelect<T extends boolean = true> {
   layout?:
     | T
     | {
-        "call-to-action-block"?: T | CallToActionBlockSelect<T>;
-        "anmeldelser-reel"?: T | ReviewsReelBlockSelect<T>;
-        "artikler-reel"?:
+        'call-to-action-block'?: T | CallToActionBlockSelect<T>;
+        'anmeldelser-reel'?: T | ReviewsReelBlockSelect<T>;
+        'artikler-reel'?:
           | T
           | {
               heading?: T;
@@ -957,12 +951,13 @@ export interface LandingPageSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
-        "filmkvelder-blokk"?:
+        'filmkvelder-blokk'?:
           | T
           | {
               heading?: T;
               eventsInformation?: T;
               events?: T;
+              variation?: T;
               generateSlug?: T;
               slug?: T;
               id?: T;
@@ -982,6 +977,7 @@ export interface CallToActionBlockSelect<T extends boolean = true> {
   image?: T;
   text?: T;
   eventLink?: T;
+  variation?: T;
   generateSlug?: T;
   slug?: T;
   id?: T;
@@ -1012,7 +1008,7 @@ export interface AnmeldelserSideSelect<T extends boolean = true> {
   pageBlocks?:
     | T
     | {
-        "new-review-block"?: T | NewReviewBlockSelect<T>;
+        'new-review-block'?: T | NewReviewBlockSelect<T>;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -1027,6 +1023,7 @@ export interface NewReviewBlockSelect<T extends boolean = true> {
   image?: T;
   text?: T;
   review?: T;
+  variation?: T;
   id?: T;
   blockName?: T;
 }
@@ -1040,13 +1037,14 @@ export interface ArtiklerSideSelect<T extends boolean = true> {
   pageBlocks?:
     | T
     | {
-        "article-c2a-block"?:
+        'article-c2a-block'?:
           | T
           | {
               title?: T;
               image?: T;
               text?: T;
               articleLink?: T;
+              variation?: T;
               id?: T;
               blockName?: T;
             };
@@ -1065,7 +1063,7 @@ export interface CollectionsWidget {
   data?: {
     [k: string]: unknown;
   };
-  width: "full";
+  width: 'full';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1075,6 +1073,7 @@ export interface Auth {
   [k: string]: unknown;
 }
 
-declare module "payload" {
+
+declare module 'payload' {
   export interface GeneratedTypes extends Config {}
 }

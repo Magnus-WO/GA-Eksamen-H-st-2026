@@ -16,6 +16,7 @@
 @import "../CSS/layout/page.css" layer(layout);
 
 @import "../CSS/Components/DetailsPage.css" layer(components);
+@import "../CSS/Components/Block.css" layer(components);
 
 @import "../CSS/Components/SiteHeader.css" layer(components);
 @import "../CSS/Components/Footer.css" layer(components);

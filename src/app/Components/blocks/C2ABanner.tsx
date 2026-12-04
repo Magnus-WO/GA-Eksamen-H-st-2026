@@ -7,12 +7,19 @@ export type C2AProps = {
   text: string;
   event: Filmkvelder | number;
   image: Media | number;
+  variation?: ("--green" | "--grey" | "--orange" | "--black") | null;
 };
 
-export default function C2ABanner({ title, text, event, image }: C2AProps) {
+export default function C2ABanner({
+  title,
+  text,
+  event,
+  image,
+  variation,
+}: C2AProps) {
   return (
-    <div className="C2ABanner-container container">
-      <article className="C2ABanner">
+    <div className={`C2ABanner-container block block${variation}`}>
+      <article className="C2ABanner container">
         <div>
           <h2>{title}</h2>
           <p>{text}</p>

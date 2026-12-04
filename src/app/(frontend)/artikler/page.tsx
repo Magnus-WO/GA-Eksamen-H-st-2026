@@ -3,7 +3,7 @@ import config from "@payload-config";
 
 import PageHeader from "@/app/Components/PageHeader";
 import Pagination from "@/app/Components/Pagination";
-import PageC2ABlock from "@/app/Components/PageC2ABlock";
+import PageC2ABlock from "@/app/Components/blocks/PageC2ABlock";
 import ArticleCard from "@/app/Components/ArticleCard";
 import Sort from "../../Components/Sort";
 
