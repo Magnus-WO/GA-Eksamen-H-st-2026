@@ -12,6 +12,9 @@ export default function Footer() {
           </div>
           <ul>
             <li>
+              <Link href={`/`}>Forside</Link>
+            </li>
+            <li>
               <Link href={`#`}>Anmeldelser</Link>
             </li>
             <li>

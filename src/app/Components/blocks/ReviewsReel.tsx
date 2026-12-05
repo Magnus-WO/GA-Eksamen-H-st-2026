@@ -16,7 +16,7 @@ export default function ReviewsReel({
 }: ReviewsReelProps) {
   return (
     <div className={`reviewsReel-bg block block${variation}`}>
-      <section className="ReviewsReel-container container">
+      <section className="Reel-container container">
         <h2>
           <Link href={`/anmeldelser`} title="Se alle anmeldelser">
             {heading}

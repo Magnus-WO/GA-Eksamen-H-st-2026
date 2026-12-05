@@ -21,3 +21,19 @@
     height: fit-content;
   }
 }
+
+@media screen and (max-width: 900px) {
+  .eventsBlock {
+    flex-direction: column;
+  }
+}
+@media screen and (max-width: 500px) {
+  .eventsBlock {
+    h2 {
+      font-size: var(--step-3);
+    }
+    .info {
+      gap: 0;
+    }
+  }
+}
