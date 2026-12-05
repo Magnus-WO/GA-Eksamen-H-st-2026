@@ -26,11 +26,7 @@
       padding: 2px 4px;
       font-size: var(--step-0);
     }
-    input:focus-visible {
-      outline: 2px solid var(--text-color-heading-dark);
-      outline-offset: 3px;
-      border: none;
-    }
+
     input::-webkit-outer-spin-button,
     input::-webkit-inner-spin-button {
       -webkit-appearance: none;
@@ -42,5 +38,11 @@
   }
   button {
     width: 100%;
+  }
+}
+@media screen and (max-width: 500px) {
+  .Form {
+    padding: var(--space-m) var(--space-m);
+    max-width: 90vw;
   }
 }

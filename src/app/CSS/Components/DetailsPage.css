@@ -70,6 +70,12 @@
     flex-direction: column;
     align-items: center;
     gap: var(--space-2xl);
+    > * {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-2xl);
+    }
     .title-container {
       display: flex;
       flex-direction: column;
@@ -88,9 +94,20 @@
 }
 
 @media screen and (max-width: 500px) {
+  .detailsPageHeader {
+    div {
+      ul {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--space-xs);
+      }
+    }
+  }
   .DetailsPage {
     img {
-      min-width: 250px;
+      min-width: 80vw;
+      width: 80vw;
     }
   }
 }
