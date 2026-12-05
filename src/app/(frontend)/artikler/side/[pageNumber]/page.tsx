@@ -20,7 +20,7 @@ export default async function ArtiklerPage({ params }: ArtiklerPageProps) {
   const articlesData = await payload.find({
     collection: "artikler",
     pagination: true,
-    limit: 10,
+    limit: 9,
 
     page: Number(pageNumber),
   });

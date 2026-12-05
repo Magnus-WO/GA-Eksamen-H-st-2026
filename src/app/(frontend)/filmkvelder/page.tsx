@@ -42,7 +42,7 @@ export default async function FilmkvelderPage() {
         }
       })}
       <section>
-        <h2>Alle filmkvelder</h2>
+        <h3>Alle filmkvelder</h3>
         <div className="grid">
           {collection.map((movieNight) => {
             return (
