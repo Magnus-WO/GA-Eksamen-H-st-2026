@@ -13,7 +13,14 @@ export default function SiteHeader() {
         </div>
       </header>
       <nav className="navbar container">
-        <ul>
+        <input type="checkbox" id="navigation" />
+        <label htmlFor="navigation" className="hamburger">
+          <span></span>
+        </label>
+        <ul className="navlinks">
+          <li className="homePageLink">
+            <Link href={`/`}>Forside</Link>
+          </li>
           <li>
             <Link href={`/anmeldelser`}>Anmeldelser</Link>
           </li>

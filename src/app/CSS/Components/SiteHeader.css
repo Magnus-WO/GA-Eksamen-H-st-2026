@@ -13,6 +13,7 @@
     display: flex;
     align-items: center;
     justify-content: space-around;
+
     .site-heading-link:hover {
       text-decoration: none;
     }
@@ -32,13 +33,101 @@
   background-color: var(--navbar-bg-color);
   padding: var(--space-xs);
   box-shadow: var(--box-shadow-bottom);
-  ul {
+
+  #navigation {
+    display: none;
+  }
+
+  .hamburger {
+    display: none;
+    cursor: pointer;
+    width: 30px;
+    height: 22px;
+    position: relative;
+  }
+  .hamburger span,
+  .hamburger::before,
+  .hamburger::after {
+    content: "";
+    background: var(--text-color-body);
+    position: absolute;
+    left: 70px;
+    top: 0;
+    width: 100%;
+    height: 2px;
+    transition: 0.3s;
+    border-radius: 2px;
+  }
+  .hamburger span {
+    top: 9px;
+    height: 3px;
+  }
+
+  .hamburger::before {
+    top: 0;
+    height: 3px;
+  }
+
+  .hamburger::after {
+    top: 18px;
+    height: 3px;
+  }
+
+  .navlinks {
     display: flex;
 
-    justify-content: space-around;
+    justify-content: space-evenly;
+    .homePageLink {
+      display: none;
+    }
   }
 
   a {
     color: var(--text-color-heading-bright);
+  }
+}
+
+@media screen and (max-width: 500px) {
+  .Header {
+    .header-top {
+      p {
+        display: none;
+      }
+    }
+  }
+  .navbar {
+    display: flex;
+    justify-content: flex-end;
+
+    .hamburger {
+      display: block;
+    }
+
+    .navlinks {
+      margin-top: var(--space-l);
+      flex-direction: column;
+      gap: var(--space-s);
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height var(--animation-medium) ease-in;
+
+      .homePageLink {
+        display: block;
+      }
+    }
+    #navigation:checked ~ .navlinks {
+      max-height: 500px;
+    }
+    #navigation:checked + .hamburger span {
+      background: transparent;
+    }
+    #navigation:checked + .hamburger::before {
+      transform: rotate(45deg);
+      top: 9px;
+    }
+    #navigation:checked + .hamburger::after {
+      transform: rotate(-45deg);
+      top: 9px;
+    }
   }
 }
