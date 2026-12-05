@@ -38,7 +38,7 @@ export default async function FilmkveldPage({ params }: FilmkveldPageProps) {
           <section className="detailsPageHeader">
             <div>
               <article>
-                <h1>{movieNight.eventName}</h1>
+                <h1>{movieNight.title}</h1>
                 <ul>
                   <li>
                     Klokkeslett: <span>{movieNight.eventTime}</span>

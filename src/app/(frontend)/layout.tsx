@@ -5,8 +5,8 @@ import localFont from "next/font/local";
 import Footer from "../Components/Footer";
 
 export const metadata = {
-  description: "Et starterprosjekt for Payload CMS, bygget med Docker",
-  title: "Payload CMS",
+  description: "Nettside for Filmklubben Rulletekst",
+  title: "Filmklubben Rulletekst",
 };
 
 const oswald = localFont({
