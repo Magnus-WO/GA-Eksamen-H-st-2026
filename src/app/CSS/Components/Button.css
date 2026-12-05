@@ -60,6 +60,6 @@
 @media screen and (max-width: 500px) {
   .Button {
     padding: var(--space-2xs) var(--space-xs);
-    width: 50vw;
+    min-width: 50vw;
   }
 }

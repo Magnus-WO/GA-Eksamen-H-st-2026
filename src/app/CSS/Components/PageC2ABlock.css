@@ -11,14 +11,19 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    gap: var(--space-l);
     width: 50%;
+    text-wrap: balance;
     h2 {
       color: var(--text-color-heading-bright);
+      word-break: break-word;
     }
   }
   .pageC2ABlock-image {
     height: auto;
     width: 20%;
+    min-width: 200px;
+    box-shadow: var(--box-shadow);
   }
 }
 @media screen and (max-width: 720px) {

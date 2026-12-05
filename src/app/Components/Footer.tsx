@@ -15,13 +15,13 @@ export default function Footer() {
               <Link href={`/`}>Forside</Link>
             </li>
             <li>
-              <Link href={`#`}>Anmeldelser</Link>
+              <Link href={`/anmeldelser`}>Anmeldelser</Link>
             </li>
             <li>
-              <Link href={`#`}>Filmkvelder</Link>
+              <Link href={`/artikler`}>Artikler</Link>
             </li>
             <li>
-              <Link href={`#`}>Artikler</Link>
+              <Link href={`/filmkvelder`}>Filmkvelder</Link>
             </li>
           </ul>
         </section>
