@@ -19,7 +19,7 @@ export default async function AnmeldelserPage({
   const payload = await getPayload({ config });
   const reviewsData = await payload.find({
     collection: "anmeldelser",
-    limit: 10,
+    limit: 9,
     page: 1,
     sort: `${sort}`,
   });
@@ -55,7 +55,7 @@ export default async function AnmeldelserPage({
         }
       })}
       <section>
-        <h3>Alle anmeldelser</h3>
+        <h2>Alle anmeldelser</h2>
         <Sort />
         <div className="grid">
           {collection.map((review) => {

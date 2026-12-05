@@ -110,11 +110,13 @@ export interface Config {
     'landing-page': LandingPage;
     'anmeldelser-side': AnmeldelserSide;
     'artikler-side': ArtiklerSide;
+    'filmkvelder-side': FilmkvelderSide;
   };
   globalsSelect: {
     'landing-page': LandingPageSelect<false> | LandingPageSelect<true>;
     'anmeldelser-side': AnmeldelserSideSelect<false> | AnmeldelserSideSelect<true>;
     'artikler-side': ArtiklerSideSelect<false> | ArtiklerSideSelect<true>;
+    'filmkvelder-side': FilmkvelderSideSelect<false> | FilmkvelderSideSelect<true>;
   };
   locale: null;
   widgets: {
@@ -190,7 +192,7 @@ export interface Media {
  */
 export interface Filmkvelder {
   id: number;
-  eventName: string;
+  title: string;
   eventInfo: {
     root: {
       type: string;
@@ -754,7 +756,7 @@ export interface SkribenterSelect<T extends boolean = true> {
  * via the `definition` "filmkvelder_select".
  */
 export interface FilmkvelderSelect<T extends boolean = true> {
-  eventName?: T;
+  title?: T;
   eventInfo?: T;
   eventImage?: T;
   eventTime?: T;
@@ -932,6 +934,23 @@ export interface ArtiklerSide {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "filmkvelder-side".
+ */
+export interface FilmkvelderSide {
+  id: number;
+  title: string;
+  subtitle?: string | null;
+  pageBlocks?: CallToActionBlock[] | null;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "landing-page_select".
  */
 export interface LandingPageSelect<T extends boolean = true> {
@@ -1048,6 +1067,24 @@ export interface ArtiklerSideSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+      };
+  generateSlug?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "filmkvelder-side_select".
+ */
+export interface FilmkvelderSideSelect<T extends boolean = true> {
+  title?: T;
+  subtitle?: T;
+  pageBlocks?:
+    | T
+    | {
+        'call-to-action-block'?: T | CallToActionBlockSelect<T>;
       };
   generateSlug?: T;
   slug?: T;

@@ -27,7 +27,7 @@ export default function C2ABanner({
             <Link
               href={`/filmkvelder/${event.id}`}
               className="Button"
-              title={`Gå til ${event.eventName}`}
+              title={`Gå til ${event.title}`}
             >
               Gå til filmkveld
             </Link>

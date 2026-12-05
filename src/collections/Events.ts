@@ -4,13 +4,13 @@ export const Events: CollectionConfig = {
   slug: "filmkvelder",
   labels: { singular: "Filmkveld", plural: "Filmkvelder" },
   admin: {
-    useAsTitle: "eventName",
+    useAsTitle: "title",
     description:
       "Her kan du legge til kommende arrangementer, endre og slette de.",
   },
   fields: [
     {
-      name: "eventName",
+      name: "title",
       label: "Hva skal filmkvelden hete?",
       type: "text",
       required: true,
@@ -86,6 +86,6 @@ export const Events: CollectionConfig = {
       relationTo: "users",
       required: true,
     },
-    slugField({ useAsSlug: "eventName" }),
+    slugField({ useAsSlug: "title" }),
   ],
 };

@@ -1,13 +1,13 @@
-import { Artikler, Anmeldelser, Media } from "@/payload-types";
+import { Artikler, Anmeldelser, Media, Filmkvelder } from "@/payload-types";
 import Link from "next/link";
 import Image from "next/image";
 
 export type PageC2ABlockProps = {
   title: string;
   text: string;
-  link: Artikler | Anmeldelser | number;
+  link: Artikler | Anmeldelser | Filmkvelder | number;
   image: Media | number;
-  typeOfPage: "artikler" | "anmeldelser";
+  typeOfPage: "artikler" | "anmeldelser" | "filmkvelder";
   variation?: ("--green" | "--grey" | "--orange" | "--black") | null;
 };
 

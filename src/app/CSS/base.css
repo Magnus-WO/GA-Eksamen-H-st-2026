@@ -39,7 +39,7 @@ h2 {
   font-size: var(--step-4);
   font-weight: var(--font-weight-bold);
   color: var(--text-color-heading-dark);
-  margin-bottom: var(--space-l);
+  margin: var(--space-l) 0;
 }
 h3 {
   font-family: var(--heading-font-family);

@@ -17,6 +17,7 @@ import { C2ABlock } from "./Blocks/C2ABlock";
 
 import { LandingPage } from "./Globals/LandingPage";
 import { ReviewsGlobalPage } from "./Globals/ReviewsGlobalPage";
+import { FilmkvelderGlobalPage } from "./Globals/FilmkvelderPage";
 
 import { ReviewsReelBlock } from "./Blocks/ReviewsReel";
 import { ArticlesReelBlock } from "./Blocks/ArticlesReel";
@@ -62,6 +63,7 @@ const globals: GlobalConfig[] = [
   LandingPage,
   ReviewsGlobalPage,
   ArticlesGlobalPage,
+  FilmkvelderGlobalPage,
 ];
 
 /**
