@@ -1,3 +1,4 @@
+import { log } from "console";
 import Link from "next/link";
 
 export type PaginationProps = {
@@ -19,11 +20,15 @@ export default function Pagination({
   totalPages,
   sideType,
 }: PaginationProps) {
+  log("forrige side er", prevPage);
   return (
     <nav className="Pagination">
       <div>
-        {hasPrevPage && (
+        {hasPrevPage && typeof prevPage === "number" && prevPage > 1 && (
           <Link href={`/${sideType}/side/${prevPage}`}>Forrige</Link>
+        )}
+        {hasPrevPage && typeof prevPage === "number" && prevPage === 1 && (
+          <Link href={`/${sideType}`}>Forrige</Link>
         )}
       </div>
       {pageNumber && (
