@@ -3,7 +3,7 @@
   font-size: var(--step-0);
 }
 
-@media screen and (max-width: 600px) {
+@media screen and (max-width: 700px) {
   .page {
     padding: var(--space-2xl) var(--space-s);
   }

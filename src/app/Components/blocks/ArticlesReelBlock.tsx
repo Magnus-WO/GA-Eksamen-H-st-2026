@@ -15,7 +15,7 @@ export default function ArticlesReel({
 }: ArticlesReelProps) {
   return (
     <div className={`articlesReel-bg block block${variation}`}>
-      <section className={`ArticlesReel-container container`}>
+      <section className={`Reel-container container`}>
         <h2>
           <Link href={`/artikler`} title="Se alle artikler">
             {heading}

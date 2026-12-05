@@ -7,3 +7,9 @@
     color: var(--text-color-heading-bright);
   }
 }
+
+@media screen and (max-width: 500px) {
+  .ReviewsReel-container {
+    padding: var(--space-l) var(--space-2xs);
+  }
+}

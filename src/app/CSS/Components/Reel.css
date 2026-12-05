@@ -1,0 +1,19 @@
+.Reel-container {
+  margin-block-start: var(--space-2xl);
+  padding: var(--space-2xl) var(--space-m);
+
+  h2 {
+    font-weight: var(--font-weight-bold);
+    color: var(--text-color-heading-bright);
+  }
+}
+
+@media screen and (max-width: 500px) {
+  .Reel-container {
+    padding: var(--space-l) var(--space-2xs);
+    h2 {
+      font-size: var(--step-3);
+      text-align: center;
+    }
+  }
+}
