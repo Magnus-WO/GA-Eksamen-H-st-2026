@@ -64,3 +64,9 @@ a:hover {
 img {
   border-radius: var(--border-radius-s);
 }
+
+@media screen and (max-width: 500px) {
+  h1 {
+    font-size: var(--step-4);
+  }
+}

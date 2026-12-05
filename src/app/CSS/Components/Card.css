@@ -4,7 +4,7 @@
 
   box-shadow: var(--box-shadow);
   border-radius: var(--border-radius-s);
-  min-width: 300px;
+
   width: 300px;
   height: 400px;
   backdrop-filter: blur(var(--card-blur));
@@ -47,5 +47,6 @@
 @media screen and (max-width: 400px) {
   .Card {
     width: 80vw;
+    height: 300px;
   }
 }
