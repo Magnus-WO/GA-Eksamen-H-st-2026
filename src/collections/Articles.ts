@@ -7,6 +7,12 @@ export const Articles: CollectionConfig = {
     useAsTitle: "title",
     description: "Her kan du legge til, endre og slette artikler",
   },
+  access: {
+    read: () => true,
+    create: ({ req: { user } }) => user?.collection === "users",
+    update: ({ req: { user } }) => user?.collection === "users",
+    delete: ({ req: { user } }) => user?.collection === "users",
+  },
   fields: [
     {
       name: "title",

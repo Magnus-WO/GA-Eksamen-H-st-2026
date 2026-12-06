@@ -7,6 +7,12 @@ export const Directors: CollectionConfig = {
     useAsTitle: "directorName",
     description: "Her kan du legge til, endre og slette regissører.",
   },
+  access: {
+    read: () => true,
+    create: ({ req: { user } }) => user?.collection === "users",
+    update: ({ req: { user } }) => user?.collection === "users",
+    delete: ({ req: { user } }) => user?.collection === "users",
+  },
   fields: [
     {
       name: "directorName",
