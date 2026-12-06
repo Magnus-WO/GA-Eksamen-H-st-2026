@@ -43,6 +43,7 @@
 @import "../CSS/Components/SkeletonCard.css" layer(components);
 @import "../CSS/Components/SkeletonBlock.css" layer(components);
 @import "../CSS/Components/UserPage.css" layer(components);
+@import "../CSS/Components/NotFoundPage.css" layer(components);
 
 @import "../CSS/utility/borders.css" layer(utility);
 @import "../CSS/utility/radius.css" layer(utility);
