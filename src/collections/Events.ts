@@ -8,6 +8,12 @@ export const Events: CollectionConfig = {
     description:
       "Her kan du legge til kommende arrangementer, endre og slette de.",
   },
+  access: {
+    read: () => true,
+    create: ({ req: { user } }) => user?.collection === "users",
+    update: ({ req: { user } }) => user?.collection === "users",
+    delete: ({ req: { user } }) => user?.collection === "users",
+  },
   fields: [
     {
       name: "title",

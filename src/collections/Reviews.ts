@@ -8,10 +8,10 @@ export const Reviews: CollectionConfig = {
     description: "Her kan du legge til, endre og slette anmeldelser.",
   },
   access: {
-    create: () => true,
     read: () => true,
-    update: () => true,
-    delete: () => true,
+    create: ({ req: { user } }) => user?.collection === "users",
+    update: ({ req: { user } }) => user?.collection === "users",
+    delete: ({ req: { user } }) => user?.collection === "users",
   },
   fields: [
     {

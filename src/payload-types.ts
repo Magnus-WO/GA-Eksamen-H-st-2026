@@ -81,7 +81,6 @@ export interface Config {
     regissorer: Regissorer;
     skribenter: Skribenter;
     filmkvelder: Filmkvelder;
-    'filmkveld-gjester': FilmkveldGjester;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -96,7 +95,6 @@ export interface Config {
     regissorer: RegissorerSelect<false> | RegissorerSelect<true>;
     skribenter: SkribenterSelect<false> | SkribenterSelect<true>;
     filmkvelder: FilmkvelderSelect<false> | FilmkvelderSelect<true>;
-    'filmkveld-gjester': FilmkveldGjesterSelect<false> | FilmkveldGjesterSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -527,24 +525,6 @@ export interface ArticleC2ABlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "filmkveld-gjester".
- */
-export interface FilmkveldGjester {
-  id: number;
-  fullName: string;
-  age: number;
-  email: string;
-  movieNight?: (number | Filmkvelder)[] | null;
-  /**
-   * When enabled, the slug will auto-generate from the title field on save and autosave.
-   */
-  generateSlug?: boolean | null;
-  slug: string;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -594,10 +574,6 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'filmkvelder';
         value: number | Filmkvelder;
-      } | null)
-    | ({
-        relationTo: 'filmkveld-gjester';
-        value: number | FilmkveldGjester;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -772,20 +748,6 @@ export interface FilmkvelderSelect<T extends boolean = true> {
         id?: T;
       };
   eventCreatedBy?: T;
-  generateSlug?: T;
-  slug?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "filmkveld-gjester_select".
- */
-export interface FilmkveldGjesterSelect<T extends boolean = true> {
-  fullName?: T;
-  age?: T;
-  email?: T;
-  movieNight?: T;
   generateSlug?: T;
   slug?: T;
   updatedAt?: T;

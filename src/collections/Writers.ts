@@ -6,6 +6,12 @@ export const Writers: CollectionConfig = {
     useAsTitle: "writerName",
     description: "Her kan du legge til, endre og slette skribenter",
   },
+  access: {
+    read: () => true,
+    create: ({ req: { user } }) => user?.collection === "users",
+    update: ({ req: { user } }) => user?.collection === "users",
+    delete: ({ req: { user } }) => user?.collection === "users",
+  },
   fields: [
     {
       name: "writerName",

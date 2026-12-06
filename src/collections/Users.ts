@@ -5,6 +5,14 @@ export const Users: CollectionConfig = {
   admin: {
     useAsTitle: "email",
   },
+  access: {
+    read: ({ req: { user } }) => user?.collection === "users",
+
+    create: ({ req: { user } }) => user?.collection === "users",
+    update: ({ req: { user } }) => user?.collection === "users",
+    delete: ({ req: { user } }) =>
+      user?.collection === "users" ? { id: { equals: user.id } } : false,
+  },
   auth: true,
   fields: [
     // Email added by default
