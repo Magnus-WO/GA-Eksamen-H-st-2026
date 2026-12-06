@@ -1,0 +1,25 @@
+.SkeletonBlock {
+  margin-block-start: var(--space-3xl);
+  margin-block-end: var(--space-3xl);
+  padding: var(--space-m) 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  border: var(--border-solid-yellow);
+  border-radius: var(--border-radius-s);
+  .SkeletonHeading {
+    inline-size: 40vw;
+  }
+  div {
+    > * + * {
+      margin-block-start: var(--space-l);
+    }
+  }
+}
+@media screen and (max-width: 500px) {
+  .SkeletonBlock {
+    flex-direction: column;
+    align-items: center;
+    padding: var(--space-m);
+  }
+}

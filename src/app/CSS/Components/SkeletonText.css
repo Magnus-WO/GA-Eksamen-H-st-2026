@@ -1,0 +1,15 @@
+.SkeletonText__wrapper {
+  min-width: 0;
+
+  & > * + * {
+    margin-block-start: var(--space-s);
+  }
+}
+.SkeletonText__line {
+  block-size: var(--step--1);
+  border-radius: var(--border-radius-s);
+  inline-size: 70%;
+  &:last-child {
+    inline-size: 30%;
+  }
+}

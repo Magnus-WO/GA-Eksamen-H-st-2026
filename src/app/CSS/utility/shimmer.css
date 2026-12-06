@@ -1,0 +1,19 @@
+.shimmer {
+  animation-name: shimmering;
+  animation-duration: var(--animation-x-long);
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+  background-color: #eaeaea;
+  animation-fill-mode: forwards;
+  background-image: var(--shimmer-bg);
+
+  background-size: 400%;
+}
+@keyframes shimmering {
+  0% {
+    background-position: 100% 100%;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}

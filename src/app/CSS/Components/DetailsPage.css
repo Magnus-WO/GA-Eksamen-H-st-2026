@@ -16,6 +16,16 @@
   span {
     color: var(--header-body-text-color);
   }
+
+  .SkeletonCard {
+    max-width: 400px;
+    margin-block-start: var(--space-l);
+  }
+  .SkeletonImage {
+    min-width: 200px;
+    max-width: 400px;
+    width: 40vw;
+  }
 }
 .DetailsPage {
   img {

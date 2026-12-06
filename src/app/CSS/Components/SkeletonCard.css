@@ -1,0 +1,31 @@
+.SkeletonCard {
+  height: 400px;
+  border: var(--border-solid-yellow);
+  border-radius: var(--border-radius-s);
+  padding: var(--space-m);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  justify-content: space-between;
+
+  & > * {
+    border-radius: var(--border-radius-s);
+  }
+
+  .SkeletonCard__heading {
+    height: var(--step-3);
+    width: 80%;
+  }
+
+  .SkeletonCard__link {
+    height: var(--step-1);
+    width: 20ch;
+  }
+}
+@media screen and (max-width: 400px) {
+  .SkeletonCard {
+    min-width: 80vw;
+    width: 80vw;
+    height: 300px;
+  }
+}

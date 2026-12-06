@@ -1,0 +1,6 @@
+.SkeletonImage {
+  border-radius: var(--border-radius-m);
+  width: 300px;
+  max-width: 100%;
+  aspect-ratio: 1;
+}

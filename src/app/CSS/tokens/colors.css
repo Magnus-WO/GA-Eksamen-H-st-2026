@@ -7,6 +7,13 @@
   --section-bg-color-green: #262b29;
   --section-bg-color-gun-grey: #3d3835;
 
+  --shimmer-bg: linear-gradient(
+    to right,
+    var(--section-bg-color-orange) 33%,
+    var(--section-bg-color-red-light) 50%,
+    var(--section-bg-color-red) 67%
+  );
+
   --card-bg-color-orange: #7b3a0f;
   --card-bg-color-grey: #332e2b;
   --card-bg-color-green: #303634;

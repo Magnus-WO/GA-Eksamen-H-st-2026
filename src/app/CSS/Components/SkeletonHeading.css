@@ -1,0 +1,10 @@
+.SkeletonHeading {
+  border-radius: var(--border-radius-s);
+  block-size: calc(2rem * 1.2);
+  margin-block-start: var(--space-l);
+  margin-block-end: var(--space-l);
+  inline-size: 60vw;
+}
+.skeletonHeading-h2 {
+  inline-size: 20vw;
+}
