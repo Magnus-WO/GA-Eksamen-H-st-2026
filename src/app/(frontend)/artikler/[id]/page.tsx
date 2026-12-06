@@ -63,8 +63,8 @@ export default async function ArtikkelPage({ params }: ArtikkelPageProps) {
                 <p>
                   Skrevet av:{" "}
                   <span>
-                    <Link href={`/bidragsytere/${article.createdBy.username}`}>
-                      {article.createdBy.username}
+                    <Link href={`/bidragsytere/${article.createdBy.id}`}>
+                      {article.createdBy.firstName} {article.createdBy.lastName}
                     </Link>
                   </span>
                 </p>

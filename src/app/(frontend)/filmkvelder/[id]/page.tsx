@@ -80,10 +80,9 @@ export default async function FilmkveldPage({ params }: FilmkveldPageProps) {
             <p>
               Skrevet av:{" "}
               <span>
-                <Link
-                  href={`/bidragsytere/${movieNight.eventCreatedBy.username}`}
-                >
-                  {movieNight.eventCreatedBy.username}
+                <Link href={`/bidragsytere/${movieNight.eventCreatedBy.id}`}>
+                  {movieNight.eventCreatedBy.firstName}{" "}
+                  {movieNight.eventCreatedBy.lastName}
                 </Link>
               </span>
             </p>

@@ -244,7 +244,8 @@ export interface Filmkvelder {
  */
 export interface User {
   id: number;
-  username?: string | null;
+  firstName: string;
+  lastName: string;
   profileImage?: (number | null) | Profilbilder;
   articles?: {
     docs?: (number | Artikler)[];
@@ -683,7 +684,8 @@ export interface PayloadMigration {
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
-  username?: T;
+  firstName?: T;
+  lastName?: T;
   profileImage?: T;
   articles?: T;
   reviews?: T;
