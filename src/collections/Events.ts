@@ -68,6 +68,7 @@ export const Events: CollectionConfig = {
           type: "text",
           label: "Fullt navn",
           required: true,
+          unique: true,
         },
         {
           name: "age",
