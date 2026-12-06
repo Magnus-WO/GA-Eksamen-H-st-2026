@@ -45,6 +45,7 @@
 @import "../CSS/Components/UserPage.css" layer(components);
 @import "../CSS/Components/NotFoundPage.css" layer(components);
 @import "../CSS/Components/Dice.css" layer(components);
+@import "../CSS/Components/RichText.css" layer(components);
 
 @import "../CSS/utility/borders.css" layer(utility);
 @import "../CSS/utility/radius.css" layer(utility);

@@ -32,7 +32,7 @@ export default async function AnmeldelsePage({ params }: AnmeldelsePageProps) {
   function createDice(number: number) {
     let diceElements = [];
     for (let i = 0; i < number; i++) {
-      diceElements.push(<span className="dicePip"></span>);
+      diceElements.push(<span className="dicePip" key={i}></span>);
     }
     return diceElements;
   }
@@ -112,7 +112,7 @@ export default async function AnmeldelsePage({ params }: AnmeldelsePageProps) {
               </p>
             )}
           </section>
-          <RichText data={review.mainText} />
+          <RichText data={review.mainText} className="RichText" />
           <section className="authorInfo">
             {typeof review.writtenBy !== "number" && (
               <>

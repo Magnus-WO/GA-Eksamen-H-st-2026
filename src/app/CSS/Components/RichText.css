@@ -1,0 +1,7 @@
+.RichText {
+  img {
+    height: auto;
+    width: auto;
+    border-radius: var(--border-radius-s);
+  }
+}
