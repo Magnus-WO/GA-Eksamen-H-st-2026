@@ -32,6 +32,14 @@ export const Directors: CollectionConfig = {
       type: "richText",
       required: false,
     },
+    {
+      name: "createdBy",
+      label: "Lagt til av",
+      type: "relationship",
+      relationTo: "users",
+      required: true,
+      hasMany: true,
+    },
     slugField({ useAsSlug: "directorName" }),
   ],
 };

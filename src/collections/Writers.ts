@@ -2,6 +2,7 @@ import { CollectionConfig, slugField } from "payload";
 
 export const Writers: CollectionConfig = {
   slug: "skribenter",
+  labels: { singular: "Skribent", plural: "Skribenter" },
   admin: {
     useAsTitle: "writerName",
     description: "Her kan du legge til, endre og slette skribenter",
@@ -30,6 +31,13 @@ export const Writers: CollectionConfig = {
       label: "Filmer/serier skrevet",
       type: "richText",
       required: false,
+    },
+    {
+      name: "createdBy",
+      label: "Lagt til av",
+      type: "relationship",
+      relationTo: "users",
+      required: true,
     },
     slugField({ useAsSlug: "writerName" }),
   ],
