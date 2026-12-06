@@ -35,9 +35,15 @@
 @import "../CSS/Components/Sort.css" layer(components);
 @import "../CSS/Components/Form.css" layer(components);
 @import "../CSS/Components/ErrorMessage.css" layer(components);
-
 @import "../CSS/Components/TooManyPagesError.css" layer(components);
+
+@import "../CSS/Components/SkeletonHeading.css" layer(components);
+@import "../CSS/Components/SkeletonText.css" layer(components);
+@import "../CSS/Components/SkeletonImage.css" layer(components);
+@import "../CSS/Components/SkeletonCard.css" layer(components);
+@import "../CSS/Components/SkeletonBlock.css" layer(components);
 
 @import "../CSS/utility/borders.css" layer(utility);
 @import "../CSS/utility/radius.css" layer(utility);
 @import "../CSS/utility/noise.css" layer(utility);
+@import "../CSS/utility/shimmer.css" layer(utility);
