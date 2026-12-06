@@ -15,9 +15,6 @@ export default async function BidragsyterPage({
   params,
 }: BidragsyterPageProps) {
   const { id } = await params;
-  if (process.env.NODE_ENV === "development") {
-    await new Promise((resolve) => setTimeout(resolve, 5000));
-  }
 
   async function getUser() {
     try {
