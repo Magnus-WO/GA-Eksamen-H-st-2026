@@ -1,5 +1,5 @@
 "use server";
-import { getPayload, APIError } from "payload";
+import { getPayload } from "payload";
 import config from "@payload-config";
 
 export async function createNewParticipant(
