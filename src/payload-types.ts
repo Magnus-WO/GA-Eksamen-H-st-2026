@@ -86,7 +86,15 @@ export interface Config {
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
   };
-  collectionsJoins: {};
+  collectionsJoins: {
+    users: {
+      articles: 'artikler';
+      reviews: 'anmeldelser';
+      events: 'filmkvelder';
+      directorsAdded: 'regissorer';
+      writersAdded: 'skribenter';
+    };
+  };
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
@@ -235,6 +243,31 @@ export interface Filmkvelder {
 export interface User {
   id: number;
   username: string;
+  articles?: {
+    docs?: (number | Artikler)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  reviews?: {
+    docs?: (number | Anmeldelser)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  events?: {
+    docs?: (number | Filmkvelder)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  directorsAdded?: {
+    docs?: (number | Regissorer)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  writersAdded?: {
+    docs?: (number | Skribenter)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -256,21 +289,40 @@ export interface User {
   collection: 'users';
 }
 /**
+ * Her kan du legge til, endre og slette artikler
+ *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ReviewsReelBlock".
+ * via the `definition` "artikler".
  */
-export interface ReviewsReelBlock {
-  heading: string;
-  reviews: (number | Anmeldelser)[];
+export interface Artikler {
+  id: number;
+  title: string;
+  subtitle?: string | null;
+  mainImage: number | Media;
+  content: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  createdBy: number | User;
   variation?: ('--green' | '--grey' | '--orange' | '--black') | null;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
   generateSlug?: boolean | null;
   slug: string;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'anmeldelser-reel';
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * Her kan du legge til, endre og slette anmeldelser.
@@ -355,6 +407,7 @@ export interface Regissorer {
     };
     [k: string]: unknown;
   } | null;
+  createdBy: (number | User)[];
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
@@ -402,6 +455,7 @@ export interface Skribenter {
     };
     [k: string]: unknown;
   } | null;
+  createdBy: number | User;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
@@ -409,6 +463,23 @@ export interface Skribenter {
   slug: string;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ReviewsReelBlock".
+ */
+export interface ReviewsReelBlock {
+  heading: string;
+  reviews: (number | Anmeldelser)[];
+  variation?: ('--green' | '--grey' | '--orange' | '--black') | null;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'anmeldelser-reel';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -426,42 +497,6 @@ export interface ArtiklerReel {
   id?: string | null;
   blockName?: string | null;
   blockType: 'artikler-reel';
-}
-/**
- * Her kan du legge til, endre og slette artikler
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "artikler".
- */
-export interface Artikler {
-  id: number;
-  title: string;
-  subtitle?: string | null;
-  mainImage: number | Media;
-  content: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  };
-  createdBy: number | User;
-  variation?: ('--green' | '--grey' | '--orange' | '--black') | null;
-  /**
-   * When enabled, the slug will auto-generate from the title field on save and autosave.
-   */
-  generateSlug?: boolean | null;
-  slug: string;
-  updatedAt: string;
-  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -623,6 +658,11 @@ export interface PayloadMigration {
  */
 export interface UsersSelect<T extends boolean = true> {
   username?: T;
+  articles?: T;
+  reviews?: T;
+  events?: T;
+  directorsAdded?: T;
+  writersAdded?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;
@@ -709,6 +749,7 @@ export interface RegissorerSelect<T extends boolean = true> {
   directorName?: T;
   aboutDirector?: T;
   directedMovies?: T;
+  createdBy?: T;
   generateSlug?: T;
   slug?: T;
   updatedAt?: T;
@@ -722,6 +763,7 @@ export interface SkribenterSelect<T extends boolean = true> {
   writerName?: T;
   aboutWriter?: T;
   showsWritten?: T;
+  createdBy?: T;
   generateSlug?: T;
   slug?: T;
   updatedAt?: T;
