@@ -106,8 +106,8 @@ export default async function AnmeldelsePage({ params }: AnmeldelsePageProps) {
                 <p>
                   Skrevet av:{" "}
                   <span>
-                    <Link href={`/bidragsytere/${review.writtenBy.username}`}>
-                      {review.writtenBy.username}
+                    <Link href={`/bidragsytere/${review.writtenBy.id}`}>
+                      {review.writtenBy.firstName} {review.writtenBy.lastName}
                     </Link>
                   </span>
                 </p>

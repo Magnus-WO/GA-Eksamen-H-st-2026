@@ -1,2 +1,25 @@
 .UserPage {
+  .userPageHeader {
+    border-bottom: var(--border-dotted-yellow);
+    padding-block-end: var(--space-l);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    > * + * {
+      margin-block-start: var(--space-s);
+    }
+    img {
+      border-radius: 100%;
+    }
+  }
+}
+@media screen and (max-width: 500px) {
+  .UserPage {
+    .userPageHeader {
+      img {
+        height: 100px;
+        width: 100px;
+      }
+    }
+  }
 }

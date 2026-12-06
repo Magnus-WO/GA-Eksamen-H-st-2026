@@ -18,11 +18,18 @@ export const Users: CollectionConfig = {
   fields: [
     // Email added by default
     // Add more fields as needed
+    // {
     {
-      name: "username",
-      label: "Fullt navn",
+      name: "firstName",
+      label: "Fornavn",
       type: "text",
-      required: false,
+      required: true,
+    },
+    {
+      name: "lastName",
+      label: "Etternavn",
+      type: "text",
+      required: true,
     },
     {
       name: "profileImage",
@@ -40,6 +47,7 @@ export const Users: CollectionConfig = {
       on: "createdBy",
       hasMany: true,
       required: false,
+      maxDepth: 2,
     },
     {
       name: "reviews",
@@ -49,6 +57,7 @@ export const Users: CollectionConfig = {
       on: "writtenBy",
       hasMany: true,
       required: false,
+      maxDepth: 2,
     },
     {
       name: "events",
@@ -58,6 +67,7 @@ export const Users: CollectionConfig = {
       on: "eventCreatedBy",
       hasMany: true,
       required: false,
+      maxDepth: 2,
     },
     {
       name: "directorsAdded",
@@ -67,6 +77,7 @@ export const Users: CollectionConfig = {
       on: "createdBy",
       hasMany: true,
       required: false,
+      maxDepth: 2,
     },
     {
       name: "writersAdded",
@@ -74,6 +85,7 @@ export const Users: CollectionConfig = {
       type: "join",
       collection: "skribenter",
       on: "createdBy",
+      maxDepth: 2,
     },
   ],
 };
