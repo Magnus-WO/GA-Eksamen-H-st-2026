@@ -2,6 +2,7 @@ import { getPayload } from "payload";
 import config from "@payload-config";
 
 import Image from "next/image";
+import Link from "next/link";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import formatDate from "@/app/ts/formatDate";
 
@@ -103,7 +104,12 @@ export default async function AnmeldelsePage({ params }: AnmeldelsePageProps) {
             {typeof review.writtenBy !== "number" && (
               <>
                 <p>
-                  Skrevet av: <span>{review.writtenBy.username}</span>
+                  Skrevet av:{" "}
+                  <span>
+                    <Link href={`/bidragsytere/${review.writtenBy.username}`}>
+                      {review.writtenBy.username}
+                    </Link>
+                  </span>
                 </p>
               </>
             )}

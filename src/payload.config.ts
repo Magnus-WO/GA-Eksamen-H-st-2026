@@ -25,6 +25,7 @@ import { EventsBlock } from "./Blocks/EventsBlock";
 import { NewReviewBlock } from "./Blocks/NewReviewBlock";
 import { ArticleC2ABlock } from "./Blocks/ArticleC2ABlock";
 import { ArticlesGlobalPage } from "./Globals/ArticlesGlobalPage";
+import { ProfileImages } from "./collections/ProfileImages";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -36,6 +37,7 @@ const dirname = path.dirname(filename);
 
 const collections: CollectionConfig[] = [
   Users,
+  ProfileImages,
   Media,
   Articles,
   Reviews,

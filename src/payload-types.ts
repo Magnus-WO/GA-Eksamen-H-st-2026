@@ -75,6 +75,7 @@ export interface Config {
   };
   collections: {
     users: User;
+    profilbilder: Profilbilder;
     media: Media;
     artikler: Artikler;
     anmeldelser: Anmeldelser;
@@ -97,6 +98,7 @@ export interface Config {
   };
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
+    profilbilder: ProfilbilderSelect<false> | ProfilbilderSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     artikler: ArtiklerSelect<false> | ArtiklerSelect<true>;
     anmeldelser: AnmeldelserSelect<false> | AnmeldelserSelect<true>;
@@ -242,7 +244,8 @@ export interface Filmkvelder {
  */
 export interface User {
   id: number;
-  username: string;
+  username?: string | null;
+  profileImage?: (number | null) | Profilbilder;
   articles?: {
     docs?: (number | Artikler)[];
     hasNextPage?: boolean;
@@ -287,6 +290,25 @@ export interface User {
     | null;
   password?: string | null;
   collection: 'users';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "profilbilder".
+ */
+export interface Profilbilder {
+  id: number;
+  alt: string;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
 }
 /**
  * Her kan du legge til, endre og slette artikler
@@ -587,6 +609,10 @@ export interface PayloadLockedDocument {
         value: number | User;
       } | null)
     | ({
+        relationTo: 'profilbilder';
+        value: number | Profilbilder;
+      } | null)
+    | ({
         relationTo: 'media';
         value: number | Media;
       } | null)
@@ -658,6 +684,7 @@ export interface PayloadMigration {
  */
 export interface UsersSelect<T extends boolean = true> {
   username?: T;
+  profileImage?: T;
   articles?: T;
   reviews?: T;
   events?: T;
@@ -680,6 +707,24 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "profilbilder_select".
+ */
+export interface ProfilbilderSelect<T extends boolean = true> {
+  alt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

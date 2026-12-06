@@ -14,6 +14,7 @@ export const Users: CollectionConfig = {
       user?.collection === "users" ? { id: { equals: user.id } } : false,
   },
   auth: true,
+
   fields: [
     // Email added by default
     // Add more fields as needed
@@ -21,7 +22,15 @@ export const Users: CollectionConfig = {
       name: "username",
       label: "Fullt navn",
       type: "text",
-      required: true,
+      required: false,
+    },
+    {
+      name: "profileImage",
+      label: "Profilbilde",
+      type: "upload",
+      relationTo: "profilbilder",
+      hasMany: false,
+      required: false,
     },
     {
       name: "articles",

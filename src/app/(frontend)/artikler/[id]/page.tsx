@@ -2,6 +2,7 @@ import { getPayload } from "payload";
 import config from "@payload-config";
 
 import Image from "next/image";
+import Link from "next/link";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import formatDate from "@/app/ts/formatDate";
 
@@ -60,7 +61,12 @@ export default async function ArtikkelPage({ params }: ArtikkelPageProps) {
             {typeof article.createdBy !== "number" && (
               <>
                 <p>
-                  Skrevet av: <span>{article.createdBy.username}</span>
+                  Skrevet av:{" "}
+                  <span>
+                    <Link href={`/bidragsytere/${article.createdBy.username}`}>
+                      {article.createdBy.username}
+                    </Link>
+                  </span>
                 </p>
               </>
             )}
