@@ -1,7 +1,6 @@
 "use server";
 import { getPayload, APIError } from "payload";
 import config from "@payload-config";
-import { log } from "console";
 
 export async function createNewParticipant(
   name: string,
@@ -35,7 +34,6 @@ export async function createNewParticipant(
     const nameError = error?.data?.errors.find(
       (e: any) => e.path === "full_name",
     );
-    log("error er", error);
 
     if (emailError || nameError) {
       return { success: false, error: "Du er allerede registrert" };
