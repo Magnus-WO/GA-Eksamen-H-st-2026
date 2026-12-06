@@ -8,5 +8,5 @@
 .avatarImage {
   height: 150px;
   width: 150px;
-  border-radius: 100%;
+  border-radius: var(--border-radius-round);
 }

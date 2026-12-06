@@ -9,7 +9,7 @@
       margin-block-start: var(--space-s);
     }
     img {
-      border-radius: 100%;
+      border-radius: var(--border-radius-round);
     }
   }
 }

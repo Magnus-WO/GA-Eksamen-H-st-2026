@@ -29,6 +29,14 @@ export default async function AnmeldelsePage({ params }: AnmeldelsePageProps) {
   const directors = review?.quickFacts.director;
   const writers = review?.quickFacts.writer;
 
+  function createDice(number: number) {
+    let diceElements = [];
+    for (let i = 0; i < number; i++) {
+      diceElements.push(<span className="dicePip"></span>);
+    }
+    return diceElements;
+  }
+
   return (
     <main className="page container DetailsPage">
       {typeof (await getReview()) === "undefined" && (
@@ -44,7 +52,12 @@ export default async function AnmeldelsePage({ params }: AnmeldelsePageProps) {
                 <p>Raske fakta:</p>
                 <ul className="quickFacts-list">
                   <li>
-                    <span>Terningkast:</span> {review.quickFacts.score}
+                    <span>Terningkast:</span>{" "}
+                    <div className="Dice">
+                      <div className="diceFace">
+                        {createDice(review.quickFacts.score)}
+                      </div>
+                    </div>
                   </li>
                   <li>
                     <span>Hovedroller:</span> {review.quickFacts.leadingRoles}

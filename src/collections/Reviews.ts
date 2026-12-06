@@ -30,6 +30,7 @@ export const Reviews: CollectionConfig = {
           label: "Terningkast",
           type: "number",
           min: 0,
+          max: 6,
           required: true,
         },
 

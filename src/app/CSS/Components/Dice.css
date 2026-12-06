@@ -1,0 +1,49 @@
+.Dice {
+  background-color: var(--section-bg-color-red);
+  height: 75px;
+  width: 75px;
+  border-radius: var(--border-radius-s);
+  padding: calc(var(--space-2xs) / 1.5);
+
+  .diceFace {
+    background-color: var(--section-bg-color-red-light);
+    height: 100%;
+    width: 100%;
+    display: grid;
+    grid-template-areas:
+      "a . c"
+      "e g f"
+      "d . b";
+
+    .dicePip:nth-child(1) {
+      grid-area: a;
+    }
+    .dicePip:nth-child(2) {
+      grid-area: b;
+    }
+    .dicePip:nth-child(3) {
+      grid-area: c;
+    }
+    .dicePip:nth-child(4) {
+      grid-area: d;
+    }
+    .dicePip:nth-child(5) {
+      grid-area: e;
+    }
+    .dicePip:nth-child(6) {
+      grid-area: f;
+    }
+    .dicePip:nth-child(odd):last-child {
+      grid-area: g;
+    }
+    .dicePip {
+      height: 9px;
+      width: 9px;
+      border-radius: var(--border-radius-round);
+      background-color: var(--border-color-yellow-bright);
+      display: block;
+      justify-self: center;
+      align-self: center;
+    }
+  }
+}
