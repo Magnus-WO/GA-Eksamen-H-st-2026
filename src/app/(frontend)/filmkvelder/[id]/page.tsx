@@ -4,6 +4,7 @@ import Image from "next/image";
 import SignUpForm from "@/app/Components/Form";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import formatDate from "@/app/ts/formatDate";
+import Link from "next/link";
 
 export type FilmkveldPageProps = {
   params: Promise<{ id: string }>;
@@ -76,7 +77,16 @@ export default async function FilmkveldPage({ params }: FilmkveldPageProps) {
             <RichText data={movieNight.eventInfo} />
           </section>
           {typeof movieNight.eventCreatedBy !== "number" && (
-            <p>Opprettet av: {movieNight.eventCreatedBy.username}</p>
+            <p>
+              Skrevet av:{" "}
+              <span>
+                <Link
+                  href={`/bidragsytere/${movieNight.eventCreatedBy.username}`}
+                >
+                  {movieNight.eventCreatedBy.username}
+                </Link>
+              </span>
+            </p>
           )}
         </>
       )}
