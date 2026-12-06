@@ -5,6 +5,11 @@
 En nettapplikkasjon laget med Next.js og payload cms. Nettstedet lar besøkende finne og lese artikler og anmeldelser, i tillegg til å melde seg på filmkvelder.
 Adminbrukere kan opprette, redigere og slette anmeldelser, artikler og filmkvelder. I tillegg kan de selv velge deler av layouten på forsiden og hver underside, ved hjelp av blokker i adminpanelet.
 
+## ENV-fil
+
+- Lagre en ny .env-fil, med de samme variabelnavnene som i .env.example.
+- I den nye .env-fila fyller du ut de tomme variablene med dine egne verdier. OBS! Disse kan ikke endres i etterkant.
+
 ## Hvordan kjøre dette
 
 - Last ned og pakk ut zip-fila.
